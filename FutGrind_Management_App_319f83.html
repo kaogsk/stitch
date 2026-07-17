@@ -1,0 +1,608 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en" style="width: 1280px; height: 1138px; overflow: hidden; position: relative;"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b9c3ff",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-container": "#d4d9ff",
+                        "tier-legendary": "#FFD86E",
+                        "primary-container": "#0a46ff",
+                        "outline": "#8e8fa3",
+                        "surface-container-high": "#282a2d",
+                        "tertiary-container": "#7f5900",
+                        "tertiary": "#fabc40",
+                        "on-error": "#690005",
+                        "secondary-container": "#00e3fd",
+                        "inverse-primary": "#0344fd",
+                        "inverse-surface": "#e2e2e6",
+                        "surface-variant": "#333538",
+                        "surface-container-low": "#1a1c1f",
+                        "on-primary-fixed": "#001159",
+                        "tertiary-fixed": "#ffdea9",
+                        "surface-tint": "#b9c3ff",
+                        "tier-icon": "#FFFFFF",
+                        "tier-epic": "#9333EA",
+                        "tier-common": "#808080",
+                        "on-secondary": "#00363d",
+                        "outline-variant": "#434657",
+                        "tier-uncommon": "#22C55E",
+                        "background": "#0a0b0d",
+                        "primary-fixed": "#dee1ff",
+                        "on-surface": "#e2e2e6",
+                        "surface": "#111317",
+                        "error-container": "#93000a",
+                        "success-flash": "#22C55E",
+                        "surface-container-lowest": "#0c0e11",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-tertiary": "#422d00",
+                        "on-secondary-container": "#00616d",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface-dim": "#111317",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2f3034",
+                        "secondary": "#bdf4ff",
+                        "primary": "#0a46ff",
+                        "tier-rare": "#0A46FF",
+                        "on-primary-fixed-variant": "#0032c4",
+                        "surface-container-highest": "#333538",
+                        "surface-bright": "#37393d",
+                        "surface-container": "#1e2023",
+                        "tertiary-fixed-dim": "#fabc40",
+                        "on-tertiary-container": "#ffd58e",
+                        "on-secondary-fixed": "#001f24",
+                        "on-surface-variant": "#c4c5da",
+                        "error": "#ffb4ab",
+                        "on-background": "#e2e2e6",
+                        "on-primary": "#00218c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "grid-margin": "24px",
+                        "card-gap": "12px",
+                        "gutter-mobile": "8px",
+                        "section-padding": "32px",
+                        "gutter-desktop": "16px"
+                    },
+                    "fontFamily": {
+                        "stat-value": ["Bebas Neue"],
+                        "display-hero": ["Bebas Neue"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "headline-md": ["Bebas Neue"],
+                        "label-caps": ["Bebas Neue"],
+                        "headline-lg": ["Bebas Neue"],
+                        "label-sm": ["Bebas Neue"]
+                    },
+                    "fontSize": {
+                        "stat-value": ["24px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "0.05em", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["36px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "36px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    }catch(_e){}</script><style>
+        .sidebar {
+            width: 80px;
+            transition: width 0.3s ease;
+        }
+        .sidebar:hover {
+            width: 240px;
+        }
+        .sidebar .sidebar-text, .sidebar .user-details {
+            opacity: 0;
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
+            pointer-events: none;
+        }
+        .sidebar:hover .sidebar-text, .sidebar:hover .user-details {
+            opacity: 1;
+            pointer-events: auto;
+            transition-delay: 0.1s;
+        }
+        .sidebar .logo-text {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+        .sidebar:hover .logo-text {
+            opacity: 1;
+            transition-delay: 0.1s;
+        }
+    </style></head><body class="bg-background text-on-surface font-body-md overflow-x-hidden min-h-screen flex">
+<!-- Top App Bar (Mobile Only) -->
+<header class="md:hidden fixed top-0 left-0 w-full z-50 flex justify-between items-center px-grid-margin py-gutter-mobile border-b border-outline-variant bg-surface-dim/80 backdrop-blur-md">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary italic tracking-wider">FUTGRIND</div>
+<div class="flex gap-4 items-center text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container transition-colors" data-original-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container transition-colors" data-original-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-secondary-container transition-colors">diamond</span>
+</div>
+</header>
+<!-- Side-->
+<nav class="sidebar hidden md:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low border-r border-outline-variant py-6 items-start overflow-hidden">
+<!-- Brand / Header -->
+<div class="px-4 w-full flex items-center mb-8 gap-3 min-w-max">
+<div class="w-12 h-12 rounded bg-primary-container flex items-center justify-center flex-shrink-0">
+<span class="font-headline-md text-on-primary-container italic text-xl">FG</span>
+</div>
+<div class="logo-text font-headline-md text-headline-md text-primary italic tracking-wider">FUTGRIND</div>
+</div>
+<!-- User Profile (Visible on Hover) -->
+<div class="px-4 w-full user-details flex flex-col items-center mb-6 min-w-max h-[180px]">
+<div class="relative mb-2">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-secondary-container glow-secondary">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A cinematic, high-contrast portrait of a competitive gamer in a dark room illuminated by neon blue light, wearing a sleek headset, looking intensely focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSaV2z7_xcGQOQ38ALPUNYeZ1lxSgZIWg7jFlPoTw7W-I7LzMB0hkyLgGkvMi1lztH5B5xVEvs3A8ho9OY4ED7W_rV7NOG-lPSuKK5vaL2hOhEdlA6L3-P3Nv0MpOnyfJ2fzilJi8LeNP3s1WMZuTBHN3tOneQdPrHQh4NpAB7YtZTj-TxPz3NCrpZB16f3imtT8Ksv9XZaDCA9EmGfqI6YEDoixjtW9aCm2MKh0fSaOgQkc2a_pSr7-L4XCY4ZDR7JLkeGGWn7g"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-secondary-container text-on-secondary-container w-6 h-6 rounded-full flex items-center justify-center border-2 border-surface-container-low">
+<span class="material-symbols-outlined fill-icon text-[14px]">check_circle</span>
+</div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">FutGrinder10</h2>
+<div class="bg-primary-container/20 text-primary px-3 py-1 rounded-full font-label-caps text-label-caps border border-primary/30 mt-1">
+                N├ìVEL 32
+            </div>
+<button class="mt-4 w-full bg-primary-container text-on-primary-container font-headline-md text-headline-md py-2 px-4 rounded border-b-2 border-on-primary-fixed-variant hover:bg-primary-container/90 transition-colors uppercase tracking-widest text-center">
+                ABRIR PACKS
+            </button>
+</div>
+<!-- Primary Nav Items -->
+<div class="flex-1 w-full flex flex-col gap-1 mt-4">
+<a class="bg-primary-container text-on-primary-container border-l-4 border-secondary-fixed-dim px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Pacotes</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Time</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">route</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Rotas</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Mercado</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">style</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Cole├º├úo</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">leaderboard</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Ranking</span>
+</a>
+</div>
+<!-- Footer Nav Items -->
+<div class="w-full flex flex-col gap-1 mt-auto border-t border-outline-variant/50 pt-2">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-variant/50 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Configura├º├Áes</span>
+</a>
+<a class="text-on-surface-variant hover:text-error hover:bg-error-container/20 border-l-4 border-transparent px-4 py-3 flex items-center gap-4 transition-all w-full min-w-max" href="#">
+<span class="material-symbols-outlined text-[24px]">logout</span>
+<span class="sidebar-text font-label-caps text-label-caps text-lg uppercase tracking-widest">Sair</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-20 transition-all duration-300 pt-20 pb-24 md:pt-8 md:pb-8 px-4 md:px-8 max-w-[1600px] mx-auto w-full h-screen overflow-y-auto custom-scrollbar">
+<!-- Top Status Bar (Desktop) -->
+<div class="hidden md:grid grid-cols-12 gap-4 mb-6">
+<!-- User Header Mini -->
+<div class="col-span-12 lg:col-span-5 bg-surface-container-low rounded-xl p-4 flex items-center gap-4 border border-outline-variant/30">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-secondary-container">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A cinematic, high-contrast portrait of a competitive gamer in a dark room illuminated by neon blue light, wearing a sleek headset, looking intensely focused." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVZmpqF-Gv8WefJco0HcpQBHfw95l-f1QV5e121KQd1Bzthn_JE9spwp28eHJwqi2qY6rDG6qWVCMTwYlY88yMXdYLVRH_LjdI7y2A12tMaFz-pX1rLBsY68zeWi4xcEDW5pwwV7ttd6QvZA63tdJ75P4ot_s4xZ-lxybyjwWhwObeq8i3z52AySDU9oC0kX8fUIv5CyYWG5dJ-IpU2hvOHifZoJdYg5XPiZL54uR9qxL7DJF5AitfK-jNlPxTR_P-G-KW6QFZpg"/>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wide">FutGrinder10</h2>
+<span class="material-symbols-outlined fill-icon text-secondary-container text-sm">verified</span>
+</div>
+<div class="flex items-center gap-3 mt-1">
+<span class="bg-primary-container/20 text-primary px-2 py-0.5 rounded text-xs font-bold font-label-caps border border-primary/30">NVL 32</span>
+<div class="flex-1 h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[75%]"></div>
+</div>
+<span class="text-xs text-on-surface-variant font-label-caps text-lg">18.450 / 24.000 XP</span>
+</div>
+</div>
+</div>
+<!-- Economy Cards -->
+<div class="col-span-12 lg:col-span-7 grid grid-cols-3 gap-4">
+<!-- Gold -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#3D2C00] flex items-center justify-center border border-tertiary-fixed-dim">
+<span class="font-stat-value text-tertiary-fixed-dim text-xl">$</span>
+</div>
+<div>
+<div class="font-stat-value text-stat-value text-tertiary-fixed-dim">2.450.000</div>
+<div class="text-[14px] text-on-surface-variant font-label-caps tracking-widest uppercase">Ouro</div>
+</div>
+</div>
+<button class="w-6 h-6 rounded bg-surface-variant flex items-center justify-center hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<!-- Diamonds -->
+<div class="bg-surface-container-low rounded-xl p-3 flex items-center justify-between border border-outline-variant/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-[#001E36] flex items-center justify-center border border-secondary-container">
+<span class="material-symbols-outlined text-secondary-container fill-icon">diamond</span>
+</div>
+<div>
+<div class="font-stat-value text-stat-value text-secondary-container">6.750</div>
+<div class="text-[14px] text-on-surface-variant font-label-caps tracking-widest uppercase">Diamantes</div>
+</div>
+</div>
+<button class="w-6 h-6 rounded bg-surface-variant flex items-center justify-center hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<!-- VIP Status -->
+<div class="bg-gradient-to-br from-[#2D2100] to-surface-container-low rounded-xl p-3 flex items-center gap-3 border border-tertiary/50 relative overflow-hidden">
+<div class="absolute -right-4 -top-4 w-16 h-16 bg-tertiary/20 rounded-full blur-xl"></div>
+<div class="w-10 h-10 rounded bg-gradient-to-b from-tier-legendary to-tertiary flex items-center justify-center shadow-[0_0_10px_rgba(255,216,110,0.3)]">
+<span class="font-headline-md text-on-tertiary-fixed text-lg italic">VIP</span>
+</div>
+<div class="z-10">
+<div class="font-stat-value text-stat-value text-tier-legendary">N├ìVEL 3</div>
+<div class="text-[14px] text-on-surface-variant font-label-caps tracking-widest uppercase">Expira em 18 dias</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Dashboard Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6">
+<!-- Active Route (Left Column) -->
+<div class="md:col-span-4 lg:col-span-3 flex flex-col gap-4">
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 h-full flex flex-col relative overflow-hidden group">
+<div class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest mb-1 z-10">Rota Ativa</div>
+<h3 class="font-headline-md text-headline-md text-secondary-container uppercase leading-tight mb-4 z-10">ROTA CAMINHO<br/><span class="text-on-surface italic">DA GL├ôRIA</span></h3>
+<div class="flex justify-between text-sm mb-2 z-10">
+<span class="text-on-surface font-label-caps text-lg">N├¡vel 18</span>
+<span class="text-on-surface-variant text-xs">68 / 100</span>
+</div>
+<div class="w-full h-2 bg-surface-variant rounded-full mb-6 z-10 overflow-hidden">
+<div class="h-full bg-primary-container w-[68%]"></div>
+</div>
+<div class="flex items-center gap-2 mb-6 text-on-surface-variant bg-surface/50 p-2 rounded-lg border border-outline-variant/30 z-10">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-[14px] uppercase tracking-wider font-label-caps text-lg">Farming...</span>
+<span class="ml-auto font-stat-value text-lg text-secondary-container">03:24:17</span>
+</div>
+<div class="mt-auto z-10">
+<div class="text-[12px] text-center text-on-surface-variant font-label-caps uppercase tracking-widest mb-3">Recompensas Previstas</div>
+<div class="grid grid-cols-3 gap-2 mb-4">
+<div class="bg-surface p-2 rounded border border-outline-variant/50 flex flex-col items-center justify-center">
+<span class="font-stat-value text-tertiary-fixed-dim text-lg">45K</span>
+<span class="text-[12px] text-on-surface-variant uppercase font-label-caps">Ouro</span>
+</div>
+<div class="bg-surface p-2 rounded border border-outline-variant/50 flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-secondary-container text-lg fill-icon mb-1">diamond</span>
+<span class="font-stat-value text-secondary-container text-lg leading-none">150</span>
+</div>
+<div class="bg-surface p-2 rounded border border-outline-variant/50 flex flex-col items-center justify-center border-b-2 border-b-tier-rare">
+<span class="font-headline-md text-primary text-sm italic mb-1">FG</span>
+<span class="font-stat-value text-on-surface text-lg leading-none">X1</span>
+</div>
+</div>
+<button class="w-full bg-transparent text-secondary-container border border-secondary-container/50 hover:border-secondary-container hover:bg-secondary-container/10 font-headline-md text-xl py-2 rounded transition-all uppercase tracking-wider">
+                            Ver Rota
+                        </button>
+</div>
+</div>
+</div>
+<!-- Center Column (Packs & Events-->
+<div class="md:col-span-8 lg:col-span-6 flex flex-col gap-4">
+<!-- Daily Pack Banner -->
+<div class="bg-gradient-to-r from-surface-container-low to-[#001133] rounded-xl p-6 border border-outline-variant/30 relative overflow-hidden flex items-center min-h-[260px]">
+<div class="z-10 w-1/2 flex flex-col items-start">
+<div class="bg-tier-legendary text-on-tertiary-fixed text-[12px] font-label-caps px-2 py-0.5 rounded mb-2 uppercase tracking-widest">Gr├ítis</div>
+<div class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest mb-1">Pack Di├írio</div>
+<h2 class="font-display-hero text-6xl text-on-surface italic leading-none mb-2 drop-shadow-lg">PACOTE<br/>DI├üRIO</h2>
+<p class="text-sm text-on-surface-variant mb-6">Garanta seu pack gr├ítis de hoje!</p>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container font-headline-md text-2xl py-2 px-8 rounded hover:bg-primary-container/90 transition-colors uppercase tracking-widest">
+                                ABRIR PACK
+                            </button>
+<div class="flex flex-col">
+<span class="text-[12px] text-on-surface-variant uppercase tracking-wider font-label-caps">Pr├│ximo pack em:</span>
+<span class="font-stat-value text-2xl text-on-surface">11:24:17</span>
+</div>
+</div>
+</div>
+<!-- Pack Image Placeholder -->
+<div class="absolute right-0 top-0 w-1/2 h-full flex items-center justify-center z-0">
+<img alt="Daily Pack" class="w-full h-full object-cover" data-alt="A highly detailed, 3D rendered shiny metallic trading card booster pack with neon blue accents and a glowing 'FG' logo in the center, floating against a dark, moody background with subtle particle effects." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAi_P_81EbDkk1LIGMUjVwxB4rNyHRp1H8I7YmeOLXZJO9AUQEAdF-G-H0OOExdiEZhqcn7Cd9BQGE_B_SpNERIRYwpPjgXJFPJQUQFt1DrFrCZAImY6cfQpUklcsSl91x9Oq8bAS3jplZrQ4rUatm2rMg2iqu9T3yUN2dJ6JWeGhLwRLfam1Qf0E3YIVaSdJJCbyW10KJDwIyxzOR5VPnqAF_Tibzg35g1rXRq9KA1I274_yNCIHziO6uJNZN73bNb4ebEXgMyPQ"/>
+</div>
+</div>
+<!-- Split Section: Pity System & Current Event -->
+<div class="grid grid-cols-2 gap-4 flex-1">
+<!-- Pity System -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 relative flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<div class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest flex items-center gap-1">
+                                Sistema de Pity
+                                <span class="material-symbols-outlined text-[14px] text-outline cursor-help">info</span>
+</div>
+<div class="w-8 h-10 border border-tier-epic rounded bg-surface-dim flex items-center justify-center shadow-[0_0_8px_rgba(147,51,234,0.3)]">
+<span class="font-headline-md text-tier-epic text-sm">?</span>
+</div>
+</div>
+<div class="mb-2">
+<span class="text-[14px] text-on-surface font-label-caps text-lg tracking-widest">├ëPICO GARANTIDO EM:</span>
+</div>
+<div class="flex items-end gap-1 mb-6">
+<span class="font-stat-value text-4xl text-on-surface leading-none">6</span>
+<span class="text-on-surface-variant text-sm pb-1 font-label-caps text-lg">/ 20 packs</span>
+</div>
+<div class="mt-auto">
+<div class="flex gap-1 mb-2">
+<div class="h-2 flex-1 bg-tier-epic rounded-full shadow-[0_0_5px_rgba(147,51,234,0.5)]"></div>
+<div class="h-2 flex-1 bg-tier-epic rounded-full shadow-[0_0_5px_rgba(147,51,234,0.5)]"></div>
+<div class="h-2 flex-1 bg-tier-epic rounded-full shadow-[0_0_5px_rgba(147,51,234,0.5)]"></div>
+<div class="h-2 flex-1 bg-surface-variant rounded-full"></div>
+<div class="h-2 flex-1 bg-surface-variant rounded-full"></div>
+<div class="h-2 flex-1 bg-surface-variant rounded-full"></div>
+</div>
+<div class="flex justify-between text-[12px] text-on-surface-variant px-1 font-label-caps">
+<span>5</span>
+<span>10</span>
+<span>15</span>
+<span>20</span>
+</div>
+</div>
+</div>
+<!-- Current Event -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant/30 border-b-2 border-b-secondary-container flex flex-col relative overflow-hidden">
+<div class="text-[14px] text-secondary-container font-label-caps uppercase tracking-widest mb-1 z-10">Evento Atual</div>
+<h3 class="font-headline-md text-headline-md text-on-surface italic leading-tight mb-2 z-10">DESAFIO FUTGRIND</h3>
+<p class="text-sm text-on-surface-variant mb-4 z-10">Complete desafios, some pontos e suba no ranking do evento!</p>
+<div class="mt-auto z-10">
+<div class="text-[12px] text-on-surface-variant uppercase tracking-wider mb-1 font-label-caps">Termina em:</div>
+<div class="font-stat-value text-2xl text-secondary-container mb-4">05D 14H</div>
+<button class="w-full bg-transparent text-secondary-container border border-secondary-container/50 hover:border-secondary-container hover:bg-secondary-container/10 font-headline-md text-xl py-1.5 rounded transition-all uppercase tracking-wider">
+                                Ver Evento
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column (Short-->
+<div class="md:col-span-12 lg:col-span-3 flex flex-col gap-4">
+<!-- Shortcuts -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30">
+<div class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest mb-3">Atalhos</div>
+<div class="flex flex-col gap-2">
+<button class="flex items-center gap-3 p-3 bg-surface hover:bg-surface-bright border border-outline-variant/30 rounded-lg transition-colors group text-left">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center border border-outline-variant group-hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-primary">inventory_2</span>
+</div>
+<div>
+<div class="font-headline-md text-lg text-on-surface uppercase tracking-wide">Abrir Packs</div>
+<div class="text-[12px] text-on-surface-variant">Abra seus packs acumulados</div>
+</div>
+</button>
+<button class="flex items-center gap-3 p-3 bg-surface hover:bg-surface-bright border border-outline-variant/30 rounded-lg transition-colors group text-left">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center border border-outline-variant group-hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-on-surface">styler</span>
+</div>
+<div>
+<div class="font-headline-md text-lg text-on-surface uppercase tracking-wide">Editar Time</div>
+<div class="text-[12px] text-on-surface-variant">Monte seu esquadr├úo ideal</div>
+</div>
+</button>
+</div>
+</div>
+<!-- Live Feed -->
+<div class="bg-surface-container-low rounded-xl p-4 border border-outline-variant/30 flex-1 flex flex-col h-[280px]">
+<div class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest mb-3 flex items-center justify-between">
+                        Feed FutGrind
+                        <span class="w-2 h-2 rounded-full bg-success-flash animate-pulse"></span>
+</div>
+<div class="flex-1 overflow-y-auto pr-2 space-y-4 custom-scrollbar text-sm">
+<div class="flex gap-3 pb-3 border-b border-outline-variant/20">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center text-xs font-bold text-on-surface-variant">L</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-bold text-on-surface">Lucas_FG</span>
+<span class="text-[10px] text-on-surface-variant">agora</span>
+</div>
+<p class="text-xs text-on-surface-variant">abriu um pack <span class="text-tier-epic font-bold">├ëPICO</span></p>
+</div>
+</div>
+<div class="flex gap-3 pb-3 border-b border-outline-variant/20">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center text-xs font-bold text-on-surface-variant">P</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-bold text-on-surface text-secondary-container">Pedrinho10 <span class="material-symbols-outlined text-[10px] fill-icon align-middle">verified</span></span>
+<span class="text-[10px] text-on-surface-variant">h├í 2 min</span>
+</div>
+<p class="text-xs text-on-surface-variant">concluiu Rota Campe├Áes Nv. 25</p>
+</div>
+</div>
+<div class="flex gap-3 pb-3 border-b border-outline-variant/20">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center text-xs font-bold text-on-surface-variant">V</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-bold text-on-surface">ViniDoGrind</span>
+<span class="text-[10px] text-on-surface-variant">h├í 15 min</span>
+</div>
+<p class="text-xs text-on-surface-variant">tirou <span class="text-tier-legendary font-bold">MBAPP├ë 94</span> em um pack!</p>
+</div>
+</div>
+<div class="flex gap-3 pb-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant flex-shrink-0 flex items-center justify-center text-xs font-bold text-on-surface-variant">F</div>
+<div>
+<div class="flex justify-between items-baseline mb-0.5">
+<span class="font-bold text-on-surface">FutQueen</span>
+<span class="text-[10px] text-on-surface-variant">h├í 22 min</span>
+</div>
+<p class="text-xs text-on-surface-variant">iniciou a Rota Caminho da Gl├│ria</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Drops (Bottom Row) -->
+<div class="mt-6 md:mt-8 mb-8">
+<div class="flex justify-between items-end mb-4 px-1">
+<h3 class="text-[14px] text-on-surface-variant font-label-caps uppercase tracking-widest text-lg">Drops Recentes</h3>
+<a class="text-[14px] text-secondary-container hover:text-secondary hover:underline transition-colors font-label-caps text-lg" href="#">Ver Cole├º├úo Completa</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 md:gap-4">
+<!-- Card 1: Epic -->
+<div class="bg-surface-container-low rounded-lg border-2 border-tier-epic relative overflow-hidden aspect-[2/3] flex flex-col shadow-[0_0_15px_rgba(147,51,234,0.15)] group cursor-pointer hover:-translate-y-1 transition-transform duration-200">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface z-10"></div>
+<div class="absolute top-2 left-2 z-20 flex flex-col items-center drop-shadow-md">
+<span class="font-stat-value text-2xl text-on-surface leading-none">94</span>
+<span class="text-[12px] uppercase font-label-caps text-on-surface-variant">ATA</span>
+</div>
+<div class="absolute top-2 right-2 z-20 w-5 h-3 rounded-[1px] overflow-hidden">
+<div class="w-full h-full bg-blue-600 flex"><div class="w-1/3 h-full bg-white"></div><div class="w-1/3 h-full bg-red-600"></div></div>
+</div>
+<div class="absolute inset-0 z-0">
+<img alt="Player Image" class="w-full h-full object-cover object-top opacity-90 mix-blend-luminosity group-hover:mix-blend-normal transition-all duration-500" data-alt="A portrait of a confident soccer player wearing a dark blue jersey, dramatic studio lighting against a dark background, stylized for a sports trading card." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWuszIq_2F9TWFhElyXctKkT7mhTGhEFIUjwsomKvMN8d38Qz-_9p113wlaQBVVbC1flCGX4hwyqtQoSe7KQq9fcv2FpegYypdUE3ySb4jWzpgv2sr_ki9whe0mq-tSTTDcGrRQuXiD9i7F0oLh0f8OGcSMvVdf_6bXiUz59rR8H2-TXBhw7jqnCNHyr5X65JUUeDaeHZs-LgPoZtcmFQdLFRCjpgg2RPiM5QSa1m0G_i6YgEKdH3M2ImgHRiEQpEaEhkYBCM6Tg"/>
+</div>
+<div class="mt-auto z-20 p-2 text-center pb-3">
+<div class="font-headline-md text-on-surface text-xl uppercase tracking-wider leading-none mb-0.5">MBAPP├ë</div>
+<div class="text-[12px] font-label-caps text-tier-epic uppercase tracking-widest">├ëpico</div>
+</div>
+</div>
+<!-- Card 2: Rare -->
+<div class="bg-surface-container-low rounded-lg border-2 border-tier-rare relative overflow-hidden aspect-[2/3] flex flex-col shadow-[0_0_10px_rgba(10,70,255,0.15)] group cursor-pointer hover:-translate-y-1 transition-transform duration-200">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface z-10"></div>
+<div class="absolute top-2 left-2 z-20 flex flex-col items-center drop-shadow-md">
+<span class="font-stat-value text-2xl text-on-surface leading-none">89</span>
+<span class="text-[12px] uppercase font-label-caps text-on-surface-variant">MC</span>
+</div>
+<div class="absolute top-2 right-2 z-20 w-5 h-3 rounded-[1px] overflow-hidden bg-black flex flex-col">
+<div class="w-full h-1/3 bg-black"></div><div class="w-full h-1/3 bg-yellow-500"></div><div class="w-full h-1/3 bg-red-600"></div>
+</div>
+<div class="absolute inset-0 z-0 bg-surface">
+<div class="w-full h-full flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-4xl">person</span>
+</div>
+</div>
+<div class="mt-auto z-20 p-2 text-center pb-3">
+<div class="font-headline-md text-on-surface text-xl uppercase tracking-wider leading-none mb-0.5">DE BRUYNE</div>
+<div class="text-[12px] font-label-caps text-tier-rare uppercase tracking-widest">Raro</div>
+</div>
+</div>
+<!-- Card 3: Rare -->
+<div class="bg-surface-container-low rounded-lg border-2 border-tier-rare relative overflow-hidden aspect-[2/3] flex flex-col shadow-[0_0_10px_rgba(10,70,255,0.15)] group cursor-pointer hover:-translate-y-1 transition-transform duration-200">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface z-10"></div>
+<div class="absolute top-2 left-2 z-20 flex flex-col items-center drop-shadow-md">
+<span class="font-stat-value text-2xl text-on-surface leading-none">87</span>
+<span class="text-[12px] uppercase font-label-caps text-on-surface-variant">ZAG</span>
+</div>
+<div class="absolute top-2 right-2 z-20 w-5 h-3 rounded-[1px] overflow-hidden bg-red-600 flex">
+<div class="w-1/3 h-full bg-green-600"></div><div class="w-1/3 h-full bg-red-600"></div>
+</div>
+<div class="absolute inset-0 z-0 bg-surface">
+<div class="w-full h-full flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-4xl">person</span>
+</div>
+</div>
+<div class="mt-auto z-20 p-2 text-center pb-3">
+<div class="font-headline-md text-on-surface text-xl uppercase tracking-wider leading-none mb-0.5">R├ÜBEN DIAS</div>
+<div class="text-[12px] font-label-caps text-tier-rare uppercase tracking-widest">Raro</div>
+</div>
+</div>
+<!-- Card 4: Uncommon -->
+<div class="bg-surface-container-low rounded-lg border-2 border-tier-uncommon relative overflow-hidden aspect-[2/3] flex flex-col shadow-[0_0_10px_rgba(34,197,94,0.1)] group cursor-pointer hover:-translate-y-1 transition-transform duration-200">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-surface z-10"></div>
+<div class="absolute top-2 left-2 z-20 flex flex-col items-center drop-shadow-md">
+<span class="font-stat-value text-2xl text-on-surface leading-none">85</span>
+<span class="text-[12px] uppercase font-label-caps text-on-surface-variant">LE</span>
+</div>
+<div class="absolute top-2 right-2 z-20 w-5 h-3 rounded-[1px] overflow-hidden">
+<div class="w-full h-full bg-blue-600 flex"><div class="w-1/3 h-full bg-white"></div><div class="w-1/3 h-full bg-red-600"></div></div>
+</div>
+<div class="absolute inset-0 z-0 bg-surface">
+<div class="w-full h-full flex items-center justify-center opacity-30">
+<span class="material-symbols-outlined text-4xl">person</span>
+</div>
+</div>
+<div class="mt-auto z-20 p-2 text-center pb-3">
+<div class="font-headline-md text-on-surface text-xl uppercase tracking-wider leading-none mb-0.5">HERN├üNDEZ</div>
+<div class="text-[12px] font-label-caps text-tier-uncommon uppercase tracking-widest">Incomum</div>
+</div>
+</div>
+<!-- Empty Slot -->
+<div class="hidden sm:flex bg-surface-container-low rounded-lg border border-outline-variant/30 relative overflow-hidden aspect-[2/3] flex-col items-center justify-center opacity-50">
+<span class="material-symbols-outlined text-3xl mb-2">lock</span>
+<span class="text-[14px] font-label-caps uppercase tracking-widest text-center px-4">Espa├ºo<br/>Vazio</span>
+</div>
+<!-- Empty Slot -->
+<div class="hidden lg:flex bg-surface-container-low rounded-lg border border-outline-variant/30 relative overflow-hidden aspect-[2/3] flex-col items-center justify-center opacity-50">
+<span class="material-symbols-outlined text-3xl mb-2">lock</span>
+<span class="text-[14px] font-label-caps uppercase tracking-widest text-center px-4">Espa├ºo<br/>Vazio</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile Only) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 border-t border-outline-variant bg-surface-container-highest/95 backdrop-blur-xl shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary-fixed-dim bg-secondary-fixed-dim/10 rounded-xl p-2 w-16 h-14" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">In├¡cio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all p-2 w-16 h-14 scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Packs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all p-2 w-16 h-14 scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Time</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all p-2 w-16 h-14 scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">storefront</span>
+<span class="font-label-sm text-label-sm mt-1">Mercado</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all p-2 w-16 h-14 scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+<span class="font-label-sm text-label-sm mt-1">Loja</span>
+</a>
+</nav>
+<!-- Support for safe area inset on mobile devices (iOS) -->
+<style>
+        .pb-safe {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+    </style>
+<div aria-hidden="true" data-snapdom-sandbox="true" id="snapdom-sandbox" style="position: absolute; left: -9999px; top: -9999px; width: 0px; height: 0px; overflow: hidden;"></div></body></html>

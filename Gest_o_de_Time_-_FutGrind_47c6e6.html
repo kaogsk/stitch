@@ -1,0 +1,536 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FutGrind - Gestão de Time</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            background-color: #111317;
+            color: #e2e2e6;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-bebas { font-family: 'Bebas Neue', sans-serif; }
+        
+        /* Pitch Texture */
+        .pitch-grid {
+            background-image: 
+                linear-gradient(rgba(185, 195, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90px, rgba(185, 195, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Technical Border Notch */
+        .tech-border {
+            clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+            border: 1px solid #434657;
+        }
+
+        .player-card-aura-epic {
+            filter: drop-shadow(0 0 12px rgba(147, 51, 234, 0.4));
+        }
+        
+        .player-card-aura-legendary {
+            filter: drop-shadow(0 0 15px rgba(255, 216, 110, 0.5));
+        }
+
+        .field-perspective {
+            perspective: 1200px;
+        }
+
+        .field-tilt {
+            transform: rotateX(15deg);
+            transform-style: preserve-3d;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#333538",
+                      "on-background": "#e2e2e6",
+                      "inverse-on-surface": "#2f3034",
+                      "surface": "#111317",
+                      "success-flash": "#22C55E",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "on-error-container": "#ffdad6",
+                      "tier-epic": "#9333EA",
+                      "background": "#111317",
+                      "surface-dim": "#111317",
+                      "tier-icon": "#FFFFFF",
+                      "tertiary-container": "#7f5900",
+                      "on-secondary-fixed": "#001f24",
+                      "secondary-container": "#00e3fd",
+                      "primary-container": "#0a46ff",
+                      "tier-uncommon": "#22C55E",
+                      "inverse-surface": "#e2e2e6",
+                      "secondary-fixed": "#9cf0ff",
+                      "tier-common": "#808080",
+                      "on-surface-variant": "#c4c5da",
+                      "primary-fixed": "#dee1ff",
+                      "error-container": "#93000a",
+                      "on-secondary-container": "#00616d",
+                      "on-error": "#690005",
+                      "secondary-fixed-dim": "#00daf3",
+                      "on-surface": "#e2e2e6",
+                      "on-tertiary": "#422d00",
+                      "on-tertiary-container": "#ffd58e",
+                      "surface-container": "#1e2023",
+                      "on-primary-fixed-variant": "#0032c4",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "surface-container-lowest": "#0c0e11",
+                      "primary": "#b9c3ff",
+                      "on-primary-container": "#d4d9ff",
+                      "on-secondary": "#00363d",
+                      "outline-variant": "#434657",
+                      "on-primary-fixed": "#001159",
+                      "surface-container-high": "#282a2d",
+                      "tertiary": "#fabc40",
+                      "tier-rare": "#0A46FF",
+                      "tertiary-fixed-dim": "#fabc40",
+                      "surface-tint": "#b9c3ff",
+                      "error": "#ffb4ab",
+                      "tertiary-fixed": "#ffdea9",
+                      "surface-bright": "#37393d",
+                      "surface-container-highest": "#333538",
+                      "tier-legendary": "#FFD86E",
+                      "on-primary": "#00218c",
+                      "inverse-primary": "#0344fd",
+                      "secondary": "#bdf4ff",
+                      "outline": "#8e8fa3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter-mobile": "8px",
+                      "grid-margin": "24px",
+                      "section-padding": "32px",
+                      "gutter-desktop": "16px",
+                      "card-gap": "12px"
+              },
+              "fontFamily": {
+                      "stat-value": ["Bebas Neue"],
+                      "headline-lg-mobile": ["Bebas Neue"],
+                      "headline-md": ["Bebas Neue"],
+                      "display-hero": ["Bebas Neue"],
+                      "body-md": ["Inter"],
+                      "label-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "label-caps": ["Inter"],
+                      "headline-lg": ["Bebas Neue"]
+              },
+              "fontSize": {
+                      "stat-value": ["24px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["36px", {"lineHeight": "40px", "fontWeight": "400"}],
+                      "headline-md": ["32px", {"lineHeight": "36px", "fontWeight": "400"}],
+                      "display-hero": ["72px", {"lineHeight": "80px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-grid-margin py-gutter-mobile border-b border-outline-variant bg-surface-dim/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg text-primary italic tracking-wider">FutGrind</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary-container transition-colors" href="#">DASHBOARD</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary-container transition-colors" href="#">PACOTES</a>
+<a class="font-label-caps text-label-caps text-secondary font-bold" href="#">TIME</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary-container transition-colors" href="#">MERCADO</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-stat-value text-stat-value text-tertiary">2.450</span>
+</div>
+<button class="material-symbols-outlined text-primary p-2 hover:bg-primary/10 rounded-full">notifications</button>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional e-sports player avatar profile picture, sleek dark lighting with neon cyan rim lights on the shoulders, cinematic sport photography style, high-tech digital backdrop with grid lines and hex patterns, consistent with a high-performance gaming command center aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClpq7JO-rzg8kwE1nzEfdCFhqszitvdPclQZFd-CCjAdoMZcut7Rt0DuIBbDqa82_84tH5-napwAqxBQPKH6dvW5D65tKZ3gpSA3w3MWJX7L17IbbWQp8q6Y2sbZUGnUGYeludy3Ap1rxzfsZRNsjnIQm1yZ6EjI6pzSJiwzokYuY_trGTxc7hP42JKIaPm4ZKTN87s-FOxclBTFoEhQIz8hSzVm9rBNkj9Vo3ZNflUCRdS9Z-fdUSN5oQxpHmhvutksNHMFE3rA">
+</div>
+</div>
+</header>
+<!-- Sidebar Navigation (Desktop) -->
+<aside class="hidden lg:flex flex-col fixed left-0 top-0 h-full w-64 z-40 border-r border-outline-variant bg-surface-container-low pt-24 pb-8">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary text-3xl">account_circle</span>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface">FutGrinder10</p>
+<p class="text-[10px] text-primary tracking-widest font-bold">NÍVEL 32</p>
+</div>
+</div>
+<div class="w-full h-1 bg-surface-variant rounded-full mt-2 overflow-hidden">
+<div class="w-[65%] h-full bg-primary shadow-[0_0_8px_rgba(185,195,255,0.6)]"></div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-label-caps">Pacotes</span>
+</a>
+<a class="bg-primary-container text-on-primary-container border-l-4 border-secondary-fixed-dim px-6 py-3 flex items-center gap-3 translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps">Time</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">route</span>
+<span class="font-label-caps text-label-caps">Rotas</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-caps text-label-caps">Mercado</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-caps text-label-caps">Coleção</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-variant/50 transition-all px-6 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps">Ranking</span>
+</a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full bg-primary text-on-primary font-bebas text-xl py-3 tech-border shadow-[0_4px_0_#00218c] active:translate-y-1 active:shadow-none transition-all">
+                ABRIR PACKS
+            </button>
+<div class="flex flex-col gap-1 border-t border-outline-variant pt-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors py-2 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps">Configurações</span>
+</a>
+<a class="text-on-surface-variant hover:text-error transition-colors py-2 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-caps text-label-caps">Sair</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-20 lg:pb-8 lg:pl-64 min-h-screen">
+<div class="max-w-[1400px] mx-auto p-grid-margin">
+<!-- Dashboard Header & Chemistry -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary uppercase leading-none mb-2">Gestão de Time</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Otimize sua formação 5v5 para as ligas ranqueadas.</p>
+</div>
+<div class="flex gap-4">
+<!-- Chemistry Block -->
+<div class="bg-surface-container-high p-4 tech-border flex items-center gap-4">
+<div class="relative w-12 h-12">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary-fixed-dim shadow-[0_0_8px_#00daf3]" cx="24" cy="24" fill="transparent" r="20" stroke="currentColor" stroke-dasharray="125" stroke-dashoffset="25" stroke-width="4"></circle>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center font-bebas text-xl">84</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">QUÍMICA</p>
+<p class="font-bebas text-2xl text-secondary-fixed-dim">SINCRO TOTAL</p>
+</div>
+</div>
+<!-- OVR Block -->
+<div class="bg-surface-container-high p-4 tech-border flex items-center gap-4">
+<div class="text-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant">TIME OVR</p>
+<p class="font-bebas text-4xl text-primary">89</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Squad Grid Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+<!-- Field View (The Pitch) -->
+<div class="xl:col-span-8 relative">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3] pitch-grid relative flex flex-col justify-between py-12 px-8">
+<!-- Atmospheric Overlay -->
+<div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-surface-dim via-transparent to-surface-dim opacity-60"></div>
+<div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_50%,rgba(185,195,255,0.05)_0%,transparent_70%)]"></div>
+<!-- 5v5 Formation (1-2-1-1 Hybrid) -->
+<!-- Forward -->
+<div class="flex justify-center z-10">
+<div class="relative group cursor-pointer transform hover:scale-110 transition-all duration-300">
+<!-- Legendary Card -->
+<div class="w-28 md:w-36 aspect-[2/3] bg-[#222] border-2 border-tier-legendary tech-border player-card-aura-legendary overflow-hidden relative p-1">
+<div class="absolute top-1 left-2 flex flex-col items-start leading-none">
+<span class="font-bebas text-2xl text-tier-legendary">92</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">ATA</span>
+</div>
+<div class="absolute top-1 right-2">
+<span class="material-symbols-outlined text-tier-legendary text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="mt-4 h-[60%] flex justify-center items-end">
+<img class="h-full object-contain" data-alt="Close up portrait of a futuristic soccer player with intense focus, sharp jawline, high-contrast dramatic lighting, wearing a glowing cyan and chrome jersey, elite athletic build, cyberpunk sports aesthetic, background out of focus stadium lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjbDuooRiJYft3PfSTnK0XkQ0hiAKvCHk77ns4qy-AP2kmBATwoSe3d_a4nBRJf7efrEZ5IRAZeyjlsY6WvulraN8DcsmIJIYFODuqRY37uCU6QiQUC_35nGm4AWRXwYydoub6p42e6VV0MnTCS9JdUIphxfYGcvqVQXVC_oJzSEZPMPSimRyrqsxe5bpvQ53CXjxQFdv9yaZAi25lzLcWTNV_5dwQU7RJ7KxIvpZDwWyYHPCr0Rko4-Y5RbD1qVDylAh2ksmmw">
+</div>
+<div class="bg-surface-variant/80 py-1 text-center mt-1">
+<p class="font-bebas text-sm text-on-surface tracking-widest uppercase">STRYKER</p>
+</div>
+<div class="grid grid-cols-3 gap-1 px-1 mt-1">
+<div class="text-center"><p class="text-[8px] text-outline">PAC</p><p class="font-bebas text-xs">95</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">SHO</p><p class="font-bebas text-xs">93</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">DRI</p><p class="font-bebas text-xs">90</p></div>
+</div>
+</div>
+<div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-success-flash text-black font-bold text-[10px] px-2 py-0.5 rounded-full">+3 CHEM</div>
+</div>
+</div>
+<!-- Midfield Duo -->
+<div class="flex justify-around items-center z-10 px-12">
+<!-- Mid 1 -->
+<div class="relative group cursor-pointer transform hover:scale-110 transition-all duration-300">
+<div class="w-24 md:w-32 aspect-[2/3] bg-[#222] border-2 border-tier-epic tech-border player-card-aura-epic overflow-hidden relative p-1">
+<div class="absolute top-1 left-2 flex flex-col items-start leading-none">
+<span class="font-bebas text-xl text-tier-epic">88</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">MEI</span>
+</div>
+<div class="mt-4 h-[60%] flex justify-center items-end">
+<img class="h-full object-contain" data-alt="Professional athlete character model for a video game, glowing purple neon accents on tech-wear soccer kit, determined expression, short buzzed hair, volumetric fog and stadium light flares, premium cinematic quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzJFPXhLC5WBMfjQbYvvGRc65M2GRdalHwjPJ-yhX3lLaLPGgqObziFrQVFPrwtYTQZ-MpcxpMJFgolRslZhVO_R2fzFZHb4txWJLUf2gIzJ56FYa_mbJ0hh1xbMuaqQ4tKGKTcEuew9NDSAZMEn2NsmZx9mDB5Lpyl_ept9PcBd98DE2ihpxhDGdQNk2wwhiytzu-qqTtkufj4q6SMlGJI3Ky8pMNzSa2ZUPO8Qq9gWevMec9DSdKcUHDEQE17sW5rqIVCQc_TA">
+</div>
+<div class="bg-surface-variant/80 py-1 text-center mt-1">
+<p class="font-bebas text-sm text-on-surface tracking-widest">KINETIC</p>
+</div>
+<div class="grid grid-cols-3 gap-1 px-1 mt-1">
+<div class="text-center"><p class="text-[8px] text-outline">PAS</p><p class="font-bebas text-xs">91</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">PHY</p><p class="font-bebas text-xs">82</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">VIS</p><p class="font-bebas text-xs">89</p></div>
+</div>
+</div>
+</div>
+<!-- Mid 2 -->
+<div class="relative group cursor-pointer transform hover:scale-110 transition-all duration-300">
+<div class="w-24 md:w-32 aspect-[2/3] bg-[#222] border-2 border-tier-rare tech-border overflow-hidden relative p-1">
+<div class="absolute top-1 left-2 flex flex-col items-start leading-none">
+<span class="font-bebas text-xl text-tier-rare">86</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">VOL</span>
+</div>
+<div class="mt-4 h-[60%] flex justify-center items-end">
+<img class="h-full object-contain" data-alt="Futuristic football player portrait, wearing high-tech athletic gear with dark blue carbon fiber textures, looking sideways with a sharp profile, cold blue lighting, crisp details, unreal engine 5 render style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa8oGmLG5njPQHpqNPEp90L0aiMMAISZw5iDE0glrbN_ntUEubTRdfNRJCm6cqHMM9K4a6Fwwa15PJQDrSujoKFGJL364-cGccp_NdAFcp6Vy0NaKOhbCUnmXefCpngGemQa9lQ-B-26tlsl0IYdEIHfyi6VY1D3eLe3cLND79sqF6-iAlNam-n8IZI9bqpzUsCTvZOItHTrEw3dU6YuLFVqb5EuKBlwLMDsBDoOJYZdXWPmEMOfejM7Lwb_zZIqkNHTz0RBgHdQ">
+</div>
+<div class="bg-surface-variant/80 py-1 text-center mt-1">
+<p class="font-bebas text-sm text-on-surface tracking-widest">TANK</p>
+</div>
+<div class="grid grid-cols-3 gap-1 px-1 mt-1">
+<div class="text-center"><p class="text-[8px] text-outline">DEF</p><p class="font-bebas text-xs">88</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">PHY</p><p class="font-bebas text-xs">90</p></div>
+<div class="text-center"><p class="text-[8px] text-outline">INT</p><p class="font-bebas text-xs">85</p></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Defender & Keeper -->
+<div class="flex flex-col items-center gap-6 z-10">
+<!-- Defender -->
+<div class="relative group cursor-pointer transform hover:scale-110 transition-all duration-300">
+<div class="w-24 md:w-32 aspect-[2/3] bg-[#222] border-2 border-tier-rare tech-border overflow-hidden relative p-1">
+<div class="absolute top-1 left-2 flex flex-col items-start leading-none">
+<span class="font-bebas text-xl text-tier-rare">87</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">ZAG</span>
+</div>
+<div class="mt-4 h-[60%] flex justify-center items-end">
+<img class="h-full object-contain" data-alt="Imposing defender soccer player, massive build, protective technical headgear, intense gaze, dark grey and silver jersey, neon blue highlights, studio lighting, hyper-realistic sports game graphics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMdvQq7hfGD_9pcEoC0u7sOvTU2yGht2QOzaBIHlvm-uiQv38uYCx5PkfgyR6AbjUn_Lid88qZQ4AFk4h4Mnsm8shaSr-ioFeJXF-kEb5VYYKwooyDEOpSRNfyFPOT9g1z5ekc-iVjeamyHE3c9r9LK4HBxtle_Exfl2qnt0UOAgeBUVcxu2VVMpATJp9MAfxrD9659mmILsvhzoMLkkNFh4SWw96W4lFxjZvSO2XyEDwNSgh84AyG0g8ntA73A9GvJrKMdp706Q">
+</div>
+<div class="bg-surface-variant/80 py-1 text-center mt-1">
+<p class="font-bebas text-sm text-on-surface tracking-widest">WALL</p>
+</div>
+</div>
+</div>
+<!-- Goalkeeper -->
+<div class="relative group cursor-pointer transform hover:scale-110 transition-all duration-300">
+<div class="w-24 md:w-28 aspect-[2/3] bg-[#222] border-2 border-tier-uncommon tech-border overflow-hidden relative p-1">
+<div class="absolute top-1 left-2 flex flex-col items-start leading-none">
+<span class="font-bebas text-xl text-tier-uncommon">82</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant">GOL</span>
+</div>
+<div class="mt-2 h-[60%] flex justify-center items-end">
+<img class="h-full object-contain" data-alt="Goalkeeper character with tactical gloves, dark green neon lighting, focused eyes behind a visor, athletic posture, premium sports simulator art style, dark background with subtle stadium architecture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmFTdmoP-sLIbruDpUC5IpBuVoxti0IqjAajfwuYMx0udO4QhlsWwIrMO6rdXiRVpouRbN0NK0pUUIC-hXl3YyrLK4B9ws-UIPUAcZfeOtbow1CtoM-r2LRssS-2b_kDlFjv-VAH6wrLrckvuhQaIIyeISQxB2nalZcW1fIhAoXe6c4vcksTheHhEvIaPyejQAF1WSc1du1VlpQXL2OqVBQwik_8jbswUQ3vIY14P8z2oPCXebfg10cPugiCnkxLCSap5eYWStWw">
+</div>
+<div class="bg-surface-variant/80 py-0.5 text-center mt-1">
+<p class="font-bebas text-xs text-on-surface tracking-widest">SHIELD</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pitch Markings -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 w-48 h-24 border-2 border-outline-variant/30 rounded-t-full pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-1 border-b border-outline-variant/30 pointer-events-none"></div>
+<div class="absolute top-1/2 left-0 w-full h-px bg-outline-variant/30 pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border border-outline-variant/30 rounded-full pointer-events-none"></div>
+</div>
+</div>
+<!-- Sidebar: Reserves & Bench -->
+<div class="xl:col-span-4 flex flex-col gap-6">
+<!-- Tactical Presets -->
+<div class="bg-surface-container-high p-6 border border-outline-variant tech-border">
+<h3 class="font-label-caps text-label-caps text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">settings_input_component</span> TÁTICA ATIVA
+                        </h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-primary-container text-on-primary-container p-3 flex flex-col items-center tech-border">
+<span class="font-bebas text-xl">1-2-1-1</span>
+<span class="text-[10px] font-bold">EQUILIBRADO</span>
+</button>
+<button class="bg-surface-variant/50 text-on-surface-variant hover:bg-surface-variant p-3 flex flex-col items-center tech-border transition-all">
+<span class="font-bebas text-xl">1-1-2-1</span>
+<span class="text-[10px] font-bold">OFENSIVO</span>
+</button>
+</div>
+</div>
+<!-- Bench / Reserve Players -->
+<div class="bg-surface-container-high flex-1 border border-outline-variant tech-border flex flex-col">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">event_seat</span> BANCO DE RESERVAS
+                            </h3>
+<span class="text-[10px] text-on-surface-variant font-bold">7 / 12</span>
+</div>
+<div class="flex-1 overflow-y-auto max-h-[500px] p-4 space-y-3 custom-scrollbar">
+<!-- Reserve Item 1 -->
+<div class="bg-surface-container-lowest p-3 border border-outline-variant hover:border-primary transition-colors flex items-center gap-4 cursor-grab active:cursor-grabbing">
+<div class="w-12 h-16 bg-[#222] border border-tier-epic relative flex flex-col items-center justify-center">
+<span class="font-bebas text-sm text-tier-epic">85</span>
+<span class="text-[8px] text-on-surface-variant">ATA</span>
+</div>
+<div class="flex-1">
+<p class="font-bebas text-lg leading-tight uppercase">Flash</p>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">PAC</span>
+<span class="text-[10px] font-bold">92</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">DRI</span>
+<span class="text-[10px] font-bold">88</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">drag_handle</span>
+</div>
+<!-- Reserve Item 2 -->
+<div class="bg-surface-container-lowest p-3 border border-outline-variant hover:border-primary transition-colors flex items-center gap-4 cursor-grab">
+<div class="w-12 h-16 bg-[#222] border border-tier-rare relative flex flex-col items-center justify-center">
+<span class="font-bebas text-sm text-tier-rare">84</span>
+<span class="text-[8px] text-on-surface-variant">MEI</span>
+</div>
+<div class="flex-1">
+<p class="font-bebas text-lg leading-tight uppercase">Maestro</p>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">PAS</span>
+<span class="text-[10px] font-bold">90</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">VIS</span>
+<span class="text-[10px] font-bold">87</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">drag_handle</span>
+</div>
+<!-- Reserve Item 3 -->
+<div class="bg-surface-container-lowest p-3 border border-outline-variant hover:border-primary transition-colors flex items-center gap-4 cursor-grab">
+<div class="w-12 h-16 bg-[#222] border border-tier-common relative flex flex-col items-center justify-center">
+<span class="font-bebas text-sm text-tier-common">78</span>
+<span class="text-[8px] text-on-surface-variant">ZAG</span>
+</div>
+<div class="flex-1">
+<p class="font-bebas text-lg leading-tight uppercase">Titan</p>
+<div class="flex gap-2">
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">DEF</span>
+<span class="text-[10px] font-bold">80</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline">PHY</span>
+<span class="text-[10px] font-bold">85</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">drag_handle</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-high border-t border-outline-variant">
+<button class="w-full border border-primary text-primary font-label-caps text-label-caps py-3 hover:bg-primary/10 transition-all flex justify-center items-center gap-2">
+<span class="material-symbols-outlined text-sm">search</span> PROCURAR NO CLUBE
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<footer class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 border-t border-outline-variant bg-surface-container-highest/95 backdrop-blur-xl shadow-lg rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-label-sm">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-sm text-label-sm">Packs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary-fixed-dim bg-secondary-fixed-dim/10 rounded-xl p-2 scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-sm text-label-sm">Time</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-sm text-label-sm">Mercado</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Loja</span>
+</a>
+</footer>
+<!-- Custom Cursor / Micro-interaction Script -->
+<script>
+        // Simple interactivity for cards
+        document.querySelectorAll('.player-card-aura-legendary, .player-card-aura-epic').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // Tilt effect
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                card.parentElement.style.transform = `scale(1.1) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.parentElement.style.transform = 'scale(1) rotateX(0) rotateY(0)';
+            });
+        });
+    </script>
+</body></html>

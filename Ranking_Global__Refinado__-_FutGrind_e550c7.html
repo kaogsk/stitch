@@ -1,0 +1,524 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FutGrind - Global Ranking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#e2e2e6",
+                      "error": "#ffb4ab",
+                      "success-flash": "#22C55E",
+                      "on-surface": "#e2e2e6",
+                      "surface-container": "#1e2023",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "surface-tint": "#b9c3ff",
+                      "surface-container-low": "#1a1c1f",
+                      "inverse-primary": "#0344fd",
+                      "on-surface-variant": "#c4c5da",
+                      "on-primary-fixed": "#001159",
+                      "on-primary": "#00218c",
+                      "tier-legendary": "#FFD86E",
+                      "surface-dim": "#111317",
+                      "on-secondary": "#00363d",
+                      "tier-epic": "#9333EA",
+                      "secondary-fixed": "#9cf0ff",
+                      "on-background": "#e2e2e6",
+                      "tertiary-container": "#7f5900",
+                      "secondary-container": "#00e3fd",
+                      "on-error": "#690005",
+                      "surface-container-lowest": "#0c0e11",
+                      "primary": "#b9c3ff",
+                      "tertiary": "#fabc40",
+                      "secondary-fixed-dim": "#00daf3",
+                      "on-primary-container": "#d4d9ff",
+                      "primary-container": "#0a46ff",
+                      "primary-fixed-dim": "#b9c3ff",
+                      "error-container": "#93000a",
+                      "surface-container-highest": "#333538",
+                      "on-primary-fixed-variant": "#0032c4",
+                      "inverse-on-surface": "#2f3034",
+                      "tertiary-fixed": "#ffdea9",
+                      "outline-variant": "#434657",
+                      "on-error-container": "#ffdad6",
+                      "background": "#111317",
+                      "secondary": "#bdf4ff",
+                      "on-tertiary-container": "#ffd58e",
+                      "surface-bright": "#37393d",
+                      "outline": "#8e8fa3",
+                      "on-secondary-container": "#00616d",
+                      "tier-common": "#808080",
+                      "on-tertiary-fixed": "#271900",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "surface-variant": "#333538",
+                      "tier-uncommon": "#22C55E",
+                      "tier-icon": "#FFFFFF",
+                      "tier-rare": "#0A46FF",
+                      "tertiary-fixed-dim": "#fabc40",
+                      "surface-container-high": "#282a2d",
+                      "primary-fixed": "#dee1ff",
+                      "on-tertiary": "#422d00",
+                      "on-secondary-fixed": "#001f24",
+                      "surface": "#111317"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter-desktop": "16px",
+                      "gutter-mobile": "8px",
+                      "grid-margin": "24px",
+                      "section-padding": "32px",
+                      "card-gap": "12px"
+              },
+              "fontFamily": {
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Bebas Neue"
+                      ],
+                      "headline-lg-mobile": [
+                              "Bebas Neue"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "stat-value": [
+                              "Bebas Neue"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Bebas Neue"
+                      ],
+                      "display-hero": [
+                              "Bebas Neue"
+                      ]
+              },
+              "fontSize": {
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "stat-value": [
+                              "24px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-hero": [
+                              "72px",
+                              {
+                                      "lineHeight": "80px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom Holographic Effects for Top 3 */
+        .rank-1-hologram {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(255, 216, 110, 0.1) 0%, rgba(30, 32, 35, 1) 50%);
+        }
+        .rank-1-hologram::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 216, 110, 0.05), transparent);
+            transform: translateX(-100%);
+            animation: holoShine 3s infinite;
+            pointer-events: none;
+        }
+        .rank-2-hologram {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(185, 195, 255, 0.1) 0%, rgba(30, 32, 35, 1) 50%);
+        }
+        .rank-2-hologram::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(185, 195, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            animation: holoShine 4s infinite;
+            pointer-events: none;
+        }
+        .rank-3-hologram {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(189, 244, 255, 0.1) 0%, rgba(30, 32, 35, 1) 50%);
+        }
+        .rank-3-hologram::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(189, 244, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            animation: holoShine 5s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes holoShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Tech Border for active tab */
+        .tech-tab-active {
+            border: 1px solid rgba(0, 218, 243, 0.3);
+            background: linear-gradient(180deg, rgba(0, 218, 243, 0.1) 0%, transparent 100%);
+            box-shadow: inset 0 2px 10px -5px rgba(0, 218, 243, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-grid-margin h-[72px] border-b border-outline-variant bg-surface-dim/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle -->
+<button class="lg:hidden text-primary hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-primary italic tracking-wider leading-none">FUTGRIND</h1>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="notifications" class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+<button aria-label="account_balance_wallet" class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">account_balance_wallet</span>
+</button>
+<button aria-label="diamond" class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">diamond</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A futuristic e-sports avatar, headshot, highly detailed cybernetic enhancements on a human face, neon blue accents against a dark slate background, dramatic studio lighting, 8k resolution, stylized realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvjV-w7jWaMjtiYV1zMOtOSm2IeVqeq56_1CXUzmut95anXnfOc14pwaZjzUb1LmKjp3cb7mslRVmbU7clsgncW20hjws2ps-AE6cpE94qi3XsfsKaoJ9Rl-Eb8bSf0Wty2XsaQSV5mA6_sk9Dhg15HTiu44idHmaKuiL_BFMUDqmeLBRjvUJsdyGGNuKvwLfJBNht79TYWoL5s8oyUoYEoOs3m3N7fK76R_pB8ZNIQzMBrAlZPnq1FIdC0OToGYy7kC9fnYgdww">
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<nav class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 border-r border-outline-variant/50 bg-surface-container-low w-64 pt-[72px]">
+<div class="p-6 flex flex-col items-center">
+<div class="w-[72px] h-[72px] rounded-lg border border-secondary-fixed-dim/50 overflow-hidden mb-3 relative">
+<div class="absolute inset-0 shadow-[inset_0_0_10px_rgba(0,218,243,0.3)] pointer-events-none"></div>
+<img alt="FutGrinder Pro" class="w-full h-full object-cover" data-alt="A futuristic e-sports avatar, headshot, highly detailed cybernetic enhancements on a human face, neon blue accents against a dark slate background, dramatic studio lighting, 8k resolution, stylized realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1NY33vG6xKm-LqvCfjU5DSm4fyr1ENv_xR9D3CTKdSLi0WjJ2uhDT-Tk_uU_GcOvPEhkN7Vep2SzFdM4iB-HwL2XIWoWKkEnEd8b887U5QJ3TBySxcynus_sh6VCrY_9MDDa7HDrbkPr1IR454M3t9WpjJ3N-8WZp9iWIJaS5Xth4D7Z2poTxheMKx3os-IU4k1YwFobdrtNT3cOzbG6pIySmsF0DZGrtsmKb0l04xL0OQeBxbmNEMRcRWq0bAyX5AO6P7ohubQ">
+</div>
+<h2 class="text-headline-md font-headline-md text-primary leading-none uppercase mb-1 tracking-wide">FutGrinder10</h2>
+<span class="font-label-caps text-[10px] text-on-surface-variant tracking-widest">NÍVEL 32</span>
+<button class="mt-5 w-full bg-primary-container text-on-primary-container font-headline-md text-stat-value py-2 px-4 rounded border-b-[3px] border-primary-fixed-dim hover:brightness-110 active:border-b-0 active:translate-y-[3px] transition-all uppercase tracking-wide">
+                ABRIR PACKS
+            </button>
+</div>
+<div class="flex-1 py-4 flex flex-col gap-1 overflow-y-auto">
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Pacotes</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Time</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">route</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Rotas</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">storefront</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Mercado</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">style</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Coleção</span>
+</a>
+<a class="bg-primary-container text-on-primary-container border-l-4 border-primary-fixed-dim px-6 py-3 flex items-center gap-4" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">leaderboard</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Ranking</span>
+</a>
+</div>
+<div class="mt-auto border-t border-outline-variant/30 py-4">
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">settings</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Configurações</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary px-6 py-3 flex items-center gap-4 hover:bg-surface-variant/50 transition-all" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 0;">logout</span>
+<span class="font-label-sm text-label-sm font-semibold tracking-wide">Sair</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-[72px] pb-[80px] lg:pb-0 min-h-screen bg-surface flex flex-col">
+<!-- Header Section -->
+<div class="px-grid-margin py-section-padding border-b border-outline-variant/30 relative overflow-hidden bg-surface-container-lowest">
+<!-- Subtle background grid/texture -->
+<div class="absolute inset-0 opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 max-w-6xl mx-auto w-full">
+<div>
+<h2 class="font-display-hero text-display-hero text-primary leading-none uppercase tracking-wide">Global Ranking</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-xl">
+                        Compete contra os melhores managers do mundo. Suba de divisão, aumente seu OVR e domine o placar.
+                    </p>
+</div>
+<!-- Category Tabs -->
+<div class="flex bg-surface-container-low rounded-lg border border-outline-variant/50 p-1 gap-1">
+<button class="px-8 py-3 rounded-md font-label-caps text-label-caps text-secondary-fixed-dim bg-surface-variant/50 tech-tab-active transition-all flex flex-col items-center justify-center leading-tight">
+<span class="opacity-70 text-[10px]">Top</span>
+<span>OVR</span>
+</button>
+<button class="px-8 py-3 rounded-md font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary transition-all flex flex-col items-center justify-center leading-tight">
+<span class="opacity-70 text-[10px]">Top</span>
+<span>Level</span>
+</button>
+<button class="px-8 py-3 rounded-md font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-variant/30 hover:text-primary transition-all flex flex-col items-center justify-center leading-tight">
+<span class="opacity-70 text-[10px]">Top</span>
+<span>Winners</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Leaderboard Table Container -->
+<div class="flex-1 p-grid-margin max-w-6xl mx-auto w-full">
+<!-- Table Header -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 border-b border-outline-variant/30 font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest mb-4">
+<div class="text-center font-bold">Rank</div>
+<div class="font-bold">Manager</div>
+<div class="text-center font-bold">Level</div>
+<div class="text-center font-bold">Total OVR</div>
+<div class="text-right font-bold">Win Rate</div>
+</div>
+<!-- List -->
+<div class="flex flex-col gap-3">
+<!-- Rank 1 (Gold/Legendary) -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center border border-tier-legendary/30 rounded-lg rank-1-hologram hover:border-tier-legendary/60 transition-colors group cursor-pointer relative shadow-[inset_0_0_20px_rgba(255,216,110,0.02)]">
+<div class="relative z-10 flex justify-center">
+<span class="font-stat-value text-headline-md text-tier-legendary drop-shadow-[0_0_8px_rgba(255,216,110,0.8)]">1</span>
+</div>
+<div class="relative z-10 flex items-center gap-4">
+<div class="w-12 h-12 rounded border border-tier-legendary/50 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="Avatar portrait of a professional e-sports manager, focused expression, gold and black technical headset, dramatic golden rim light, high fidelity digital art style, deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkty3tqRR1zAeVMBtedE2M8sDp0W5H3s88v0JfXo_0DS-7jTd5sb1_PVn9hZKIXKzD8L3HZ7kijC0rx_nn5U3Dgz_HqcwdPPIKqY2gSDMOGZ1KzGP3uqfEiOOtQsfUAM3xfIHPmXbkq0SsbPokfJ6LZIT-2AYpr1C0jzqBD74-xpDoKq_KobqOPaK3fG7xu7PJJKnGouNiPrYt0Dopddc_d_oTWz3QNAlz7na3OLfZ-YWOlrNBemksL1JcLu99em5bL47ZGAnx2g">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold flex items-center gap-2">
+                                xX_Tactician_Xx
+                                <span class="material-symbols-outlined text-[16px] text-tier-legendary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5 opacity-80 grayscale group-hover:grayscale-0 transition-all" data-alt="A very small stylized pixel art icon of a flag representing Brazil, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIKWcZkP4HeJMviAxUKe4vkc3r5JLrUhCFNanEg961e5OyRGAItv-7KI4YS2HFVhIhvP86GqBsK9PGzenwIxRETjZpWZk7fSLojP0xJWsR8nf_QFJUA_2G_d6yghlhJdBa9mGe4rZ-7hQMMgqYT1U8kcLEd8Axb6F608rac64jv6vhv-pF7y62_-Ka03JYWdKWzOm0yjwtd6S4Mj4GUNIdmeQ5Y1mLJp6zSugi1cYIVgFo--aECMPKDIb7vaa6Vp-SKv4UY9v-zA"> BRA
+                            </span>
+</div>
+</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-on-surface">99</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-tier-legendary drop-shadow-[0_0_5px_rgba(255,216,110,0.5)]">4520</div>
+<div class="relative z-10 text-right font-stat-value text-stat-value text-success-flash">78.5%</div>
+</div>
+<!-- Rank 2 (Silver/Primary) -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center border border-primary/30 rounded-lg rank-2-hologram hover:border-primary/60 transition-colors group cursor-pointer relative shadow-[inset_0_0_20px_rgba(185,195,255,0.02)]">
+<div class="relative z-10 flex justify-center">
+<span class="font-stat-value text-headline-md text-primary drop-shadow-[0_0_8px_rgba(185,195,255,0.6)]">2</span>
+</div>
+<div class="relative z-10 flex items-center gap-4">
+<div class="w-12 h-12 rounded border border-primary/40 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar portrait of a professional e-sports manager, calm expression, silver and blue technical visor, cool blue rim light, high fidelity digital art style, deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL5OsEwy3rthGjVZdR0v5DmB0nbrPPkWb44Otgv0yi2aq2ALmUCnkwDVn_zjzcc5e-YfiAWiYgwwE2nz1s6YPHsAO3WLtW83vpw1h_xjjUlqV8zPiYHjD1QkniRqkX0ycyc4LrpCUIvYTCQq6GxqRq-ijOmQDe8nG93xBqMy0Sy4Kqv-gxPMSr5tFTALvPejcwBlyjzBG5QcDyahLNbsd-jBJ2-r3sEEyksd_6W_o47z6EPcn55CZH-n5bMzctzicwd-vBORQqtw">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">FC_GrindMaster</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5 opacity-80 grayscale group-hover:grayscale-0 transition-all" data-alt="A very small stylized pixel art icon of a flag representing USA, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxNYUhLL8iLeX6ZYOo19qsaZshfrRGyMlbLdKemFAIvnvs94utOugPtorODiZpYLVmfKckoOdXTwLpOdUO5a8Ux0Y5HqJnVJUKL4o9hA48YhtJNqA6ccTF0tqQDytkq6wnzx7IZurn9O9uAiUveehqMONMUGWfcw0eHSZBX5NejptdsvxxMKd4taWCZ85SmX_Bc1cHerOdj5n0ONbFhwIEYPmGxVKiErD9ddetLHBFVbE4SRd3hT2055c3frLpBjyfFp6Jf255MQ"> USA
+                            </span>
+</div>
+</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-on-surface">98</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-primary drop-shadow-[0_0_5px_rgba(185,195,255,0.4)]">4495</div>
+<div class="relative z-10 text-right font-stat-value text-stat-value text-success-flash">76.2%</div>
+</div>
+<!-- Rank 3 (Bronze/Secondary) -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center border border-secondary/30 rounded-lg rank-3-hologram hover:border-secondary/60 transition-colors group cursor-pointer relative shadow-[inset_0_0_20px_rgba(189,244,255,0.02)]">
+<div class="relative z-10 flex justify-center">
+<span class="font-stat-value text-headline-md text-secondary drop-shadow-[0_0_8px_rgba(189,244,255,0.6)]">3</span>
+</div>
+<div class="relative z-10 flex items-center gap-4">
+<div class="w-12 h-12 rounded border border-secondary/40 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Avatar portrait of a professional e-sports manager, intense stare, bronze and teal technical collar, cyan rim light, high fidelity digital art style, deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI9_E247ZCChpTGvIH7fjLcPGfulKLn6oDdiRer_aSvu-HFyWrzUiuXmA6ehmMClXRLBJZaU4D3IInIeEs5Exx621vkZDj_4yXviPOEDNRPmCKlmS0lyAr4SCze0jUwq2oinbEPpMQ4Nog3hLE-Ph4TNAcVGnNwbNkp7KrcBZd77CFmXxLn6gGBlwnrGcPaFoCkFpcIRm0bdumiB7mUPJ7pcP9hnTRIN3uH8Z9PwK2rvsT0r0y4z61byty_shFkUMoGCZEWtXi5Q">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface font-semibold">MetaBreaker</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5 opacity-80 grayscale group-hover:grayscale-0 transition-all" data-alt="A very small stylized pixel art icon of a flag representing South Korea, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvOYtlLpFYI6VGEQRmUx4vn6YDDVd5CraPupBDMUP-4YZUqbSLU0X4UopE5w3oDRwciKpaXMU2JuW0AYIKpqSqui2bZwRj3JKHJfQjW3bteq1PG6-hRkgaxP1A8XkMVDgGMFaK_PFpndGLQQG1KzYu_MWjEnRw4k4Zm7BNi8SJ6d0tsSErRelLB3MQwbkJpR1GXuXoiSvKXshjZVdhjrmIdWUdr6pZjhFpyncm862KEpzk8Eux-PNkvUQjxT7nQMi2x2oUzWsttg"> KOR
+                            </span>
+</div>
+</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-on-surface">97</div>
+<div class="relative z-10 text-center font-stat-value text-stat-value text-secondary drop-shadow-[0_0_5px_rgba(189,244,255,0.4)]">4450</div>
+<div class="relative z-10 text-right font-stat-value text-stat-value text-success-flash">74.8%</div>
+</div>
+<!-- Ellipsis Divider -->
+<div class="flex justify-center py-4">
+<span class="material-symbols-outlined text-outline-variant/60" style="font-variation-settings: 'FILL' 1;">more_vert</span>
+</div>
+<!-- Generic Ranks (4-9) -->
+<!-- Rank 45 -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center bg-surface-container-low border border-outline-variant/20 rounded-lg hover:border-outline-variant/50 transition-colors group cursor-pointer">
+<div class="flex justify-center">
+<span class="font-stat-value text-headline-md text-on-surface-variant group-hover:text-on-surface transition-colors">45</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded border border-outline-variant/30 overflow-hidden opacity-70 group-hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Avatar portrait of a generic e-sports manager, dark visor, slate grey lighting, tech UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWwE1e-SiRYGum4AMyNVu1fSL5tjWxePzqof_--nJF30FZjqntiH5dnJxrChhRZYzLp6OVVLw8tCVI6tSyscBn08hxBlZDnGZcgu6AttSqoealldpfsmWZ9ms5rSzgLTy13_6yct-dQPR6bQPJ1LoUVJVuIvuygqXjH715p_7_ylcgF8zQfVde49BzoCqkgIMHWr8a6pkvPQsyj0bmu668wXpksjSV8uXAODXQNrhvNvdhZCSWCk8Lj83-AJ-WKZuaQFBvZTpKMQ">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-[16px] font-medium text-on-surface group-hover:text-primary transition-colors">SweatLord_99</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5 opacity-70 grayscale group-hover:grayscale-0 transition-all" data-alt="A very small stylized pixel art icon of a flag representing UK, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkdMUR6iFaFZMJKH07eqT91E57ZzvXdBfpuwbQ3zBNADp3sl-lT0QhE4xBdmUmgw-5N6abAu6BihqxfMfJWSZabpyO7YH5YAf112HiBAhzZRwR4cbm0JnSadIdkFDG3Mrqw6FbOjVl7Hnj913SXZ23sznhOOoEXfoYzvqpB2Qmc5aprkrmnjC5zcu3RgfkvaEysabiyZdGtpdalZnchCPA9QJ34rLO8vp8-FyjurXiNWV4UW_oocHqLUWkAg_ePq2WkbVtKGMP7g"> GBR
+                            </span>
+</div>
+</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface-variant group-hover:text-on-surface transition-colors">72</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface-variant group-hover:text-on-surface transition-colors">3890</div>
+<div class="text-right font-stat-value text-stat-value text-on-surface-variant group-hover:text-success-flash transition-colors">62.1%</div>
+</div>
+<!-- CURRENT USER HIGHLIGHT -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center bg-primary-container/5 border-l-4 border-secondary-fixed-dim border-y border-r border-secondary-fixed-dim/20 rounded-r-lg shadow-[inset_0_0_20px_rgba(0,218,243,0.03)] relative my-2">
+<!-- Current user indicator tag -->
+<div class="absolute -top-[10px] left-4 bg-secondary-fixed-dim text-on-secondary-fixed font-label-caps text-[9px] px-2 py-0.5 rounded tracking-[0.2em] font-bold">VOCÊ</div>
+<div class="flex justify-center">
+<span class="font-stat-value text-headline-md text-secondary-fixed-dim drop-shadow-[0_0_5px_rgba(0,218,243,0.5)]">142</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded border border-secondary-fixed-dim/50 overflow-hidden shadow-[0_0_10px_rgba(0,218,243,0.2)]">
+<img class="w-full h-full object-cover" data-alt="A futuristic e-sports avatar, headshot, highly detailed cybernetic enhancements on a human face, neon blue accents against a dark slate background, dramatic studio lighting, 8k resolution, stylized realism." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9En4pmuWjXC6UIhhsSGryz7OFih2Ypx2wm5ll5u155F0p779lU5XnkFxctm1FRJq4QUxt3uX6kSYpvrJtMLSbfOnIuSpUbBZQfNNFGzfcKHOcYq1waZSSGDCoZI2qLWwOgJRLWoouJAvtvAFxPq80hRjuwowtJOeW_-92h92IDr1VaHXT7LCJTHfGOyrfhqwfF0fFGwDeyc9zQnOupV4QKTQrxPYHc_VSnq6cqvEzX9QariwDzAWgktgFRUkMhv-NQMEQIC68YA">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-[16px] font-semibold text-secondary-fixed-dim">FutGrinder10</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5" data-alt="A very small stylized pixel art icon of a flag representing Brazil, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVUt5aTYy-39aR2LQlB3gi6E38GiFx7u6Kf9PsImNIq7rFUiJDCFLYu5oSy6upLHblO5Zl0ZBi6dSFK5pZtrku-uGxTfbGLEo2C_lyYQne4fjXGGgxlyLBvkQhCWIhI62o9F86d4sSEFWwkXdMijzxRnX8eGsp7KVYfzeNx78I0K81rBhx9AuVoHSzP6dMsGya9Czbul1NyJU3QV76MBjohA4DDwdUgS_G8Yud0MEbug-LrXwMsSK-24jn5B7es_s8CfKLaLandA"> BRA
+                            </span>
+</div>
+</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface">32</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface">3210</div>
+<div class="text-right font-stat-value text-stat-value text-success-flash">58.4%</div>
+</div>
+<!-- Rank 143 -->
+<div class="grid grid-cols-[80px_minmax(250px,1fr)_120px_120px_120px] gap-4 px-6 py-4 items-center bg-surface-container-low border border-outline-variant/20 rounded-lg hover:border-outline-variant/50 transition-colors group cursor-pointer">
+<div class="flex justify-center">
+<span class="font-stat-value text-headline-md text-on-surface-variant group-hover:text-on-surface transition-colors">143</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded border border-outline-variant/30 overflow-hidden opacity-70 group-hover:opacity-100 transition-opacity">
+<img class="w-full h-full object-cover" data-alt="Avatar portrait of a generic e-sports manager, dark visor, slate grey lighting, tech UI style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmo_u5iXbm_SkDaMcKOmMQv_Dviu8OwKFP7RnmLwhjW0FRRmHQdNb6gbnMKRqO7rFwNZdanfKXWM7LcOBi36gBBdxpK9jUeoZ3QJ1xRCNpw_zP30_sK9edrANt_l9_eyeaP63wZlGNHpW7Cahml_Rr_UJ3pApNPCdBPdQLYdWUo87x3lkhqchL0-n4Q2_3elVk0kilifFk1r2IBMEZ1Ymjz1Kt593uwiqzJyRUD2yvRbei8ZBiJR2Yz82IghqJTFPgO8SJkSs4Yw">
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-[16px] font-medium text-on-surface group-hover:text-primary transition-colors">CasualPlayer_X</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1 tracking-widest mt-0.5">
+<img class="w-3.5 h-2.5 opacity-70 grayscale group-hover:grayscale-0 transition-all" data-alt="A very small stylized pixel art icon of a flag representing Argentina, clean minimalist tech UI element, flat colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXKBhbKCgIeEpOA9cWRAY70VqoRf__fgyrWwA64BhfnAkQ5IVcm7wRuADABYHrBQ-8QLPBGd0zjQr2XTPqWmPB6-AE2ClQr2212jYxk_xce7TZBEPQa9UJF2KD8w-Dw6UtI8lyLEdScO4XEVZiK-qCv4eA8N-Aks1w_W8MudDvdxBwukDMj9Z5nxnCzvqYjhpWQQN7lX0T9Z3SYwp70Xy1tc7HPJMemUYNuJNJBYOw1FWOJgdCDMFxlQcrlInwq2pAsggO2x1XxA"> ARG
+                            </span>
+</div>
+</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface-variant group-hover:text-on-surface transition-colors">31</div>
+<div class="text-center font-stat-value text-stat-value text-on-surface-variant group-hover:text-on-surface transition-colors">3195</div>
+<div class="text-right font-stat-value text-stat-value text-on-surface-variant group-hover:text-success-flash transition-colors">54.2%</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="flex justify-center mt-8 mb-8">
+<button class="bg-transparent border border-secondary-fixed-dim text-secondary-fixed-dim font-headline-md text-headline-md py-2 px-10 rounded hover:bg-secondary-fixed-dim/10 transition-colors shadow-[0_0_15px_rgba(0,218,243,0.1)] tracking-wide">
+                    CARREGAR MAIS
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe h-16 border-t border-outline-variant bg-surface-container-highest/95 backdrop-blur-xl rounded-t-xl shadow-lg">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">inventory_2</span>
+<span class="font-label-sm text-label-sm mt-1">Packs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Time</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">storefront</span>
+<span class="font-label-sm text-label-sm mt-1">Mercado</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-all scale-90 active:duration-100" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+<span class="font-label-sm text-label-sm mt-1">Loja</span>
+</a>
+</nav>
+</body></html>

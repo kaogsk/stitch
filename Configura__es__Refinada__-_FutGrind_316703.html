@@ -1,0 +1,393 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FutGrind - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#e2e2e6",
+                        "error": "#ffb4ab",
+                        "success-flash": "#22C55E",
+                        "on-surface": "#e2e2e6",
+                        "surface-container": "#1e2023",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "surface-tint": "#b9c3ff",
+                        "surface-container-low": "#1a1c1f",
+                        "inverse-primary": "#0344fd",
+                        "on-surface-variant": "#c4c5da",
+                        "on-primary-fixed": "#001159",
+                        "on-primary": "#00218c",
+                        "tier-legendary": "#FFD86E",
+                        "surface-dim": "#111317",
+                        "on-secondary": "#00363d",
+                        "tier-epic": "#9333EA",
+                        "secondary-fixed": "#9cf0ff",
+                        "on-background": "#e2e2e6",
+                        "tertiary-container": "#7f5900",
+                        "secondary-container": "#00e3fd",
+                        "on-error": "#690005",
+                        "surface-container-lowest": "#0c0e11",
+                        "primary": "#b9c3ff",
+                        "tertiary": "#fabc40",
+                        "secondary-fixed-dim": "#00daf3",
+                        "on-primary-container": "#d4d9ff",
+                        "primary-container": "#0a46ff",
+                        "primary-fixed-dim": "#b9c3ff",
+                        "error-container": "#93000a",
+                        "surface-container-highest": "#333538",
+                        "on-primary-fixed-variant": "#0032c4",
+                        "inverse-on-surface": "#2f3034",
+                        "tertiary-fixed": "#ffdea9",
+                        "outline-variant": "#434657",
+                        "on-error-container": "#ffdad6",
+                        "background": "#111317",
+                        "secondary": "#bdf4ff",
+                        "on-tertiary-container": "#ffd58e",
+                        "surface-bright": "#37393d",
+                        "outline": "#8e8fa3",
+                        "on-secondary-container": "#00616d",
+                        "tier-common": "#808080",
+                        "on-tertiary-fixed": "#271900",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "surface-variant": "#333538",
+                        "tier-uncommon": "#22C55E",
+                        "tier-icon": "#FFFFFF",
+                        "tier-rare": "#0A46FF",
+                        "tertiary-fixed-dim": "#fabc40",
+                        "surface-container-high": "#282a2d",
+                        "primary-fixed": "#dee1ff",
+                        "on-tertiary": "#422d00",
+                        "on-secondary-fixed": "#001f24",
+                        "surface": "#111317"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter-desktop": "16px",
+                        "gutter-mobile": "8px",
+                        "grid-margin": "24px",
+                        "section-padding": "32px",
+                        "card-gap": "12px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Bebas Neue"],
+                        "headline-lg-mobile": ["Bebas Neue"],
+                        "body-lg": ["Inter"],
+                        "stat-value": ["Bebas Neue"],
+                        "label-sm": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "headline-md": ["Bebas Neue"],
+                        "display-hero": ["Bebas Neue"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["48px", { "lineHeight": "52px", "letterSpacing": "0.02em", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["36px", { "lineHeight": "40px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "stat-value": ["24px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "36px", "fontWeight": "400" }],
+                        "display-hero": ["72px", { "lineHeight": "80px", "letterSpacing": "0.05em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #0B0D10; /* Graphite Black */
+            color: #e2e2e6;
+        }
+        /* Settings specific styles */
+        .settings-card {
+            background: linear-gradient(145deg, rgba(26,28,31,0.9) 0%, rgba(17,19,23,0.9) 100%);
+            border: 1px solid rgba(67,70,87,0.5);
+            box-shadow: inset 0 0 20px rgba(0, 227, 253, 0.05);
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #00e3fd;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #0a46ff;
+        }
+        .input-tech {
+            background-color: rgba(17,19,23,0.8);
+            border: 1px solid transparent;
+            border-bottom-color: #0344fd;
+            transition: all 0.3s ease;
+        }
+        .input-tech:focus {
+            outline: none;
+            border-color: #00e3fd;
+            box-shadow: 0 0 10px rgba(0, 227, 253, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar (Desktop) -->
+<!-- Content: Exact from JSON. Active state explicitly applied to Settings (in footer). -->
+<nav class="hidden lg:flex flex-col fixed left-0 top-0 h-full z-40 bg-surface-container-low border-r border-outline-variant w-64">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant/30 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary-fixed-dim">
+<img alt="FutGrinder Pro" class="w-full h-full object-cover" data-alt="A stylized, neon-lit cyberpunk portrait of a soccer player used as an avatar. The image should feature a dark background with vibrant cyan and blue glowing accents, reflecting a high-stakes, competitive e-sports atmosphere. The character should have intense, focused eyes and subtle technological implants. The lighting is dramatic and moody." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm3oJFr2zjxKCdEJ2nHBi_jXzIQT_R0zx1A0c8ujt18vDVLN4dwe3IieqIVMb3-8FIDMJvK6x2HJ1lcFe6_59SPyhxzbl3S_kig-_wXrn_AqZqxWzdVgpLPPw1Ez7g8GscQasc-yOzgZb_noowpVd-JqRjjnm0HhCwj8OmYg3ReM2ULWCZrCdOhPrRks3E2OQFODpAtn6XMFkZm1G7f3LuB7Y5FsarrwjN1ngmL2v_hMYHovD0aWj0fY43-peVQ83IhLSQUdzobA">
+</div>
+<div>
+<h2 class="text-headline-md font-headline-md text-primary">FutGrinder10</h2>
+<p class="font-label-caps text-label-caps text-tertiary">NÍVEL 32</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full bg-primary-container text-white font-headline-md text-headline-md py-2 px-4 rounded-DEFAULT border-b-2 border-[#00218c] hover:bg-[#0344fd] transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+                ABRIR PACKS
+            </button>
+</div>
+<!-- Main Nav -->
+<div class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                Pacotes
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">groups</span>
+                Time
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">route</span>
+                Rotas
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">storefront</span>
+                Mercado
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">style</span>
+                Coleção
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+                Ranking
+            </a>
+</div>
+<!-- Footer Nav (Settings Active) -->
+<div class="border-t border-outline-variant/30 py-4 flex flex-col gap-1">
+<a class="bg-primary-container text-on-primary-container border-l-4 border-secondary-fixed-dim px-4 py-3 flex items-center gap-3 transition-all font-label-caps text-label-caps translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Configurações
+            </a>
+<a class="text-on-surface-variant hover:text-primary px-4 py-3 flex items-center gap-3 hover:bg-surface-variant/50 transition-all font-label-caps text-label-caps" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Sair
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col lg:ml-64 relative h-full w-full">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 lg:left-64 right-0 z-50 flex justify-between items-center px-grid-margin py-gutter-mobile border-b border-outline-variant bg-surface-dim/80 backdrop-blur-md">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Toggle (Decorative for this scope) -->
+<button class="lg:hidden text-on-surface-variant hover:text-secondary-container transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-primary italic tracking-wider">FutGrind</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</button>
+<button class="text-on-surface-variant hover:text-secondary-container transition-colors scale-95 active:duration-150 flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary-fixed-dim" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-stat-value text-stat-value text-secondary-fixed-dim">1,250</span>
+</button>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 overflow-y-auto pt-[80px] pb-24 lg:pb-8 px-4 md:px-grid-margin w-full max-w-5xl mx-auto">
+<div class="mb-8 mt-6">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Settings Center</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Manage your command center parameters and operational preferences.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-card-gap">
+<!-- Account Management -->
+<div class="settings-card rounded-xl p-6 lg:col-span-2 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim">manage_accounts</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Account Management</h3>
+</div>
+<div class="flex flex-col md:flex-row gap-6 items-start">
+<!-- Avatar -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary-container relative group cursor-pointer">
+<img alt="Current Avatar" class="w-full h-full object-cover" data-alt="A sleek, futuristic user avatar profile picture, featuring a high-tech helmet or mask with glowing blue and cyan LED elements, set against a dark, metallic background. The style is strictly dark-mode, high-end e-sports, conveying a sense of competitive anonymity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJSQGgSuB0KQexgnJkZFXGmlwaLXLsQoNJe1v62AjV_GQ1cfNhRAMlx4Hcqugw3M9iXjcMoCjjMDTIQjraXFsdD-qLWtjIqR1u8oHURVqI5XpIcGI81R_3Pg0r3ZhVRsNIOtqA4UOeqm04ToiFxv8_uEQNDEO8CxxAxUhQR98DdhSEYIVCvmdSVZ3XMR4_1wibAE0031ckztp_6drruN7FaejYsnpLhZpsklUaxAhWEXNlkaT7hP5_6PAexADO8P9DfFtBVWkLUQ">
+<div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">edit</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Change Avatar</span>
+</div>
+<!-- Inputs -->
+<div class="flex-1 w-full space-y-4">
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">Username</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-sm">person</span>
+<input class="input-tech w-full pl-10 pr-4 py-3 rounded-lg text-on-surface font-body-md placeholder-outline-variant" placeholder="Enter username" type="text" value="FutGrinder10">
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-on-surface-variant mb-1 block">Club Name</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-sm">shield</span>
+<input class="input-tech w-full pl-10 pr-4 py-3 rounded-lg text-on-surface font-body-md placeholder-outline-variant" placeholder="Enter club name" type="text" value="Neon FC">
+</div>
+</div>
+</div>
+</div>
+<div class="mt-auto flex justify-end">
+<button class="bg-transparent border border-secondary-container text-secondary-fixed-dim font-headline-md text-stat-value py-2 px-6 rounded-DEFAULT hover:bg-secondary-container/10 transition-colors">
+                            SAVE CHANGES
+                        </button>
+</div>
+</div>
+<!-- Game Preferences -->
+<div class="settings-card rounded-xl p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim">tune</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Preferences</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle 1 -->
+<div class="flex justify-between items-center">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Master Audio</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">In-game sounds and effects</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer checked:bg-secondary-fixed-dim checked:border-secondary-container" id="audio-toggle" name="toggle" type="checkbox">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="audio-toggle"></label>
+</div>
+</div>
+<!-- Toggle 2 -->
+<div class="flex justify-between items-center">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Push Notifications</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Alerts for packs and matches</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer checked:bg-secondary-fixed-dim checked:border-secondary-container" id="notif-toggle" name="toggle" type="checkbox">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="notif-toggle"></label>
+</div>
+</div>
+<!-- Toggle 3 -->
+<div class="flex justify-between items-center">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Haptic Feedback</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Vibration on interactions</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-surface-variant border-4 appearance-none cursor-pointer" id="haptic-toggle" name="toggle" type="checkbox">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-surface-container-high cursor-pointer" for="haptic-toggle"></label>
+</div>
+</div>
+</div>
+</div>
+<!-- Privacy Settings -->
+<div class="settings-card rounded-xl p-6 lg:col-span-2 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim">security</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Privacy &amp; Security</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1">visibility</span>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface">Public Profile</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 mb-3">Allow other managers to view your squad and stats.</p>
+<select class="input-tech w-full py-2 px-3 rounded text-on-surface font-body-md text-sm appearance-none">
+<option value="public">Public (Everyone)</option>
+<option value="friends">Friends Only</option>
+<option value="private">Private</option>
+</select>
+</div>
+</div>
+<div class="bg-surface-container/50 p-4 rounded-lg border border-outline-variant/30 flex items-start gap-4">
+<span class="material-symbols-outlined text-error mt-1">vpn_key</span>
+<div class="w-full">
+<h4 class="font-body-lg text-body-lg text-on-surface">Password Reset</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1 mb-3">Update your authentication credentials securely.</p>
+<button class="w-full bg-transparent border border-outline-variant text-on-surface font-label-caps text-label-caps py-2 rounded hover:bg-surface-variant/50 transition-colors uppercase">
+                                    INITIATE RESET
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Support & Links -->
+<div class="settings-card rounded-xl p-6 flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant/30 pb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim">help</span>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Support</h3>
+</div>
+<div class="space-y-3">
+<a class="flex items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-variant/50 border border-transparent hover:border-outline-variant/50 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">description</span>
+<span class="font-body-md text-body-md text-on-surface">Terms of Service</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-variant/50 border border-transparent hover:border-outline-variant/50 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">policy</span>
+<span class="font-body-md text-body-md text-on-surface">Privacy Policy</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+<a class="flex items-center justify-between p-3 rounded bg-surface-container-low hover:bg-surface-variant/50 border border-transparent hover:border-outline-variant/50 transition-all group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">support_agent</span>
+<span class="font-body-md text-body-md text-on-surface">Contact Support</span>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/30 flex justify-center gap-4">
+<!-- Social placeholders -->
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-white hover:bg-[#1DA1F2] transition-colors">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-white hover:bg-[#5865F2] transition-colors">
+<span class="material-symbols-outlined text-lg">forum</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile only) - Suppressed as per context rules since Settings is a deep destination, but instructions say "Consistent SideNavBar and TopAppBar". The JSON says BottomNavBar is for Top-Level destinations. Given user prompt explicitly mentions SideNavBar and TopAppBar, I will suppress BottomNavBar to prioritize canvas. Wait, Settings is often a destination but prompt asks for "Consistent SideNavBar". I will omit BottomNavBar as per logic rules for Settings, prioritizing the canvas area on mobile. -->
+</body></html>

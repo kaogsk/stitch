@@ -1,0 +1,590 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Mercado - FUTGRIND</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tier-legendary": "#FFD86E",
+                      "on-primary": "#00218c",
+                      "inverse-primary": "#0344fd",
+                      "outline": "#8e8fa3",
+                      "secondary": "#bdf4ff",
+                      "error": "#ffb4ab",
+                      "surface-bright": "#37393d",
+                      "tertiary-fixed": "#ffdea9",
+                      "surface-container-highest": "#333538",
+                      "on-secondary": "#00363d",
+                      "on-primary-container": "#d4d9ff",
+                      "primary": "#b9c3ff",
+                      "on-primary-fixed": "#001159",
+                      "outline-variant": "#434657",
+                      "surface-container-high": "#282a2d",
+                      "surface-tint": "#b9c3ff",
+                      "tier-rare": "#0A46FF",
+                      "tertiary-fixed-dim": "#fabc40",
+                      "tertiary": "#fabc40",
+                      "on-tertiary-container": "#ffd58e",
+                      "on-secondary-fixed-variant": "#004f58",
+                      "surface-container": "#1e2023",
+                      "on-primary-fixed-variant": "#0032c4",
+                      "surface-container-lowest": "#0c0e11",
+                      "on-secondary-container": "#00616d",
+                      "on-error": "#690005",
+                      "surface-container-low": "#1a1c1f",
+                      "on-tertiary-fixed": "#271900",
+                      "secondary-fixed-dim": "#00daf3",
+                      "on-surface": "#e2e2e6",
+                      "primary-fixed-dim": "#b9c3ff",
+                      "on-tertiary": "#422d00",
+                      "primary-container": "#0a46ff",
+                      "secondary-container": "#00e3fd",
+                      "tier-uncommon": "#22C55E",
+                      "tier-common": "#808080",
+                      "secondary-fixed": "#9cf0ff",
+                      "inverse-surface": "#e2e2e6",
+                      "primary-fixed": "#dee1ff",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#c4c5da",
+                      "success-flash": "#22C55E",
+                      "surface": "#111317",
+                      "tier-epic": "#9333EA",
+                      "background": "#111317",
+                      "on-tertiary-fixed-variant": "#5e4100",
+                      "on-error-container": "#ffdad6",
+                      "surface-dim": "#111317",
+                      "on-secondary-fixed": "#001f24",
+                      "tier-icon": "#FFFFFF",
+                      "tertiary-container": "#7f5900",
+                      "surface-variant": "#333538",
+                      "on-background": "#e2e2e6",
+                      "inverse-on-surface": "#2f3034"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "card-gap": "12px",
+                      "gutter-desktop": "16px",
+                      "grid-margin": "24px",
+                      "section-padding": "32px",
+                      "gutter-mobile": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Bebas Neue"
+                      ],
+                      "display-hero": [
+                              "Bebas Neue"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Bebas Neue"
+                      ],
+                      "stat-value": [
+                              "Bebas Neue"
+                      ],
+                      "headline-lg-mobile": [
+                              "Bebas Neue"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "32px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-hero": [
+                              "72px",
+                              {
+                                      "lineHeight": "80px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "14px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "52px",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "stat-value": [
+                              "24px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "36px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .pack-envelope {
+            position: relative;
+            background: linear-gradient(135deg, #1e2023 0%, #0c0e11 100%);
+            border: 1px solid #434657;
+            overflow: hidden;
+        }
+        
+        .pack-seam {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+            z-index: 10;
+        }
+        
+        .pack-glow-epic {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+            border-color: rgba(147, 51, 234, 0.6);
+        }
+        
+        .pack-glow-legendary {
+            box-shadow: 0 0 20px rgba(255, 216, 110, 0.3);
+            border-color: rgba(255, 216, 110, 0.6);
+        }
+        
+        .btn-primary-tech {
+            background-color: #0A46FF;
+            color: white;
+            border-bottom: 2px solid #00218c;
+            transition: all 0.1s;
+        }
+        
+        .btn-primary-tech:active {
+            transform: translateY(2px);
+            border-bottom-width: 0;
+            margin-bottom: 2px;
+        }
+        
+        .progress-bar-inner {
+            transition: width 1s ease-in-out;
+        }
+        
+        /* Noise overlay for texture */
+        .texture-noise {
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen w-full flex overflow-hidden">
+<!-- Side Navigation Shell -->
+<nav class="hidden md:flex flex-col h-screen w-64 left-0 top-0 border-r border-outline-variant bg-surface-container dark:bg-surface-container py-section-padding z-50 flex-shrink-0">
+<!-- Brand/Header -->
+<div class="px-grid-margin mb-8 flex flex-col items-start gap-4">
+<span class="font-headline-md text-headline-md text-primary tracking-widest uppercase">FUTGRIND</span>
+<div class="flex items-center gap-3 mt-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Manager Avatar" class="w-full h-full object-cover" data-alt="Close up portrait of a tough looking football manager in a dark suit, dramatic top-down stadium lighting, highly detailed face, intense gaze, premium esports style aesthetic, 8k resolution, cinematic lighting, corporate modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA73KD2UogRPR0shvz2P5ruiAvc8IGMYmYT3csHFcQiL-oVwXV7-MS_LjB7BkuSkO1j4jeg5YDBHB-a8jjRTIp5pFm_qqYSUMM_sKO4D_hMfzUP3sejYhqrYNExnfxfcIqSAYQKGNXKkBcZSmljWTSQDTUpFH9TPol-y65njYIIOr244VDxJPhuPAMVA-YeZf-rkwVnuxAnG9ZuJhLf6jpbXeXHE1IS5AILWEUMErcVgaP3nOBzIok81lXJEEdCHFQGWblyyKdafg">
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-[20px] leading-tight text-on-surface">MANAGER</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">ELITE DIVISION</span>
+</div>
+</div>
+<button class="w-full mt-4 btn-primary-tech py-2 rounded font-headline-md text-stat-value uppercase flex items-center justify-center gap-2">
+                OPEN PACKS
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">package</span>
+</button>
+</div>
+<!-- Main Navigation -->
+<div class="flex flex-col flex-1 gap-1 px-4 overflow-y-auto">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps uppercase">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-caps text-label-caps uppercase">Pacotes</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-label-caps text-label-caps uppercase">Time</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">alt_route</span>
+<span class="font-label-caps text-label-caps uppercase">Rotas</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary border-r-2 border-primary bg-primary-container/10 transition-transform duration-200 ease-in-out cursor-pointer" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-caps text-label-caps uppercase">Mercado</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">style</span>
+<span class="font-label-caps text-label-caps uppercase">Coleção</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-caps text-label-caps uppercase">Ranking</span>
+</a>
+</div>
+<!-- Footer Navigation -->
+<div class="flex flex-col gap-1 px-4 mt-auto pt-4 border-t border-outline-variant/50">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-caps text-label-caps uppercase">Settings</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-bright hover:text-secondary transition-all cursor-pointer" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+<span class="font-label-caps text-label-caps uppercase">Support</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto relative bg-surface-lowest">
+<!-- Premium Stadium Background -->
+<div class="fixed inset-0 z-0 opacity-20 pointer-events-none" data-alt="Massive dark, moody football stadium interior view at night from the pitch looking up at the stands, intense neon cyan and deep blue floodlights cutting through fog, high contrast, technological brutalism architectural style, hyper-detailed textures, cinematic 8k, feeling of tension and anticipation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjy9tCIA7z4-qHC13fPHiY8e05GILoknMaE8jw7iGaI2Jc5PZznf4jp7k_irBqJetVLBVSjAbYTicPeY9QieJ2pK4FrPrrvpMBMCVk7_CJqGrmJ_HgemGs4mnPQB-0E5F0CLcdx96QMxvBOrxqG545Dn3bsbd1ZCUaoN-_CAOY07t5xMde8hy3VqsWY9VZzqgqKvP1xtZEms6Mni--LaLpof5sE-hV4bg9LWIQLnKaMjT7B3GfNQEjlZunqz9YZHAY-RXsjvmTQQ')"></div>
+<div class="fixed inset-0 z-0 bg-gradient-to-b from-surface-lowest/50 via-background to-background pointer-events-none"></div>
+<!-- Top App Bar (Mobile Nav & Global Actions) -->
+<header class="flex justify-between items-center w-full px-grid-margin py-4 border-b border-outline-variant bg-surface dark:bg-surface docked full-width top-0 z-40 relative md:hidden sticky top-0">
+<span class="font-display-hero text-headline-md text-primary tracking-widest cursor-pointer active:scale-95 duration-100 uppercase">FUTGRIND</span>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary-container transition-colors cursor-pointer active:scale-95 duration-100">payments</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary-container transition-colors cursor-pointer active:scale-95 duration-100">diamond</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary-container transition-colors cursor-pointer active:scale-95 duration-100">notifications</span>
+</div>
+</header>
+<!-- Content Area -->
+<div class="relative z-10 w-full max-w-7xl mx-auto px-grid-margin py-section-padding flex flex-col gap-12">
+<!-- Global Currency Header (Desktop Only) -->
+<div class="hidden md:flex justify-end gap-6 items-center w-full">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-tier-legendary" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-headline-md text-stat-value text-on-surface tracking-wider">125,000</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">diamond</span>
+<span class="font-headline-md text-stat-value text-on-surface tracking-wider">1,250</span>
+</div>
+</div>
+<!-- Page Title -->
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface uppercase tracking-tight">Loja de Packs</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Adquira novos talentos e reforce seu elenco para dominar a liga. Diferentes packs oferecem chances variadas de raridade.</p>
+</div>
+<!-- Pity System Banner -->
+<section class="bg-surface-container-high rounded-xl border border-outline-variant p-6 relative overflow-hidden flex flex-col gap-4">
+<div class="absolute inset-0 bg-gradient-to-r from-tier-epic/10 to-transparent pointer-events-none"></div>
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative z-10">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tier-epic text-3xl">verified</span>
+<div>
+<h2 class="font-headline-md text-stat-value text-on-surface tracking-wider">SISTEMA DE GARANTIA</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Garantia: Épico ou melhor em no máximo 40 packs</p>
+</div>
+</div>
+<div class="font-headline-md text-stat-value text-tier-epic">
+                        24 / 40
+                    </div>
+</div>
+<div class="w-full bg-surface-container-lowest h-3 rounded-full overflow-hidden border border-outline-variant mt-2 relative z-10">
+<div class="h-full bg-tier-epic progress-bar-inner rounded-full" style="width: 60%;"></div>
+</div>
+</section>
+<!-- Regular Collection -->
+<section class="flex flex-col gap-6">
+<div class="flex items-center gap-3 border-b border-outline-variant pb-2">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+<h2 class="font-headline-md text-headline-md text-on-surface uppercase tracking-wider">COLEÇÃO REGULAR</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-card-gap">
+<!-- Pack 1: Pelada -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[2/3] hover:scale-105 transition-transform duration-300 cursor-pointer group">
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-primary-container/50 transition-colors"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-on-surface">PELADA</span>
+<span class="material-symbols-outlined text-tier-common">stars</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-24 h-32 border-2 border-tier-common bg-surface-container flex items-center justify-center shadow-lg transform -rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant">person</span>
+</div>
+<p class="font-label-caps text-label-caps text-center text-on-surface-variant mt-4">REFORÇO BÁSICO</p>
+</div>
+<div class="mt-auto z-20 pt-4 border-t border-outline-variant/30 flex flex-col gap-3">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>COMUM</span>
+<span>80%</span>
+</div>
+<button class="w-full btn-primary-tech py-2 rounded font-headline-md text-[20px] flex items-center justify-center gap-2">
+                                500
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Pack 2: Peneira -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[2/3] hover:scale-105 transition-transform duration-300 cursor-pointer group">
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-primary-container/50 transition-colors"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-on-surface">PENEIRA</span>
+<span class="material-symbols-outlined text-tier-uncommon">stars</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-24 h-32 border-2 border-tier-uncommon bg-surface-container flex items-center justify-center shadow-lg transform -rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-4xl text-tier-uncommon">person_add</span>
+</div>
+<p class="font-label-caps text-label-caps text-center text-on-surface-variant mt-4">BONS PROSPECTOS</p>
+</div>
+<div class="mt-auto z-20 pt-4 border-t border-outline-variant/30 flex flex-col gap-3">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>INCOMUM+</span>
+<span>25%</span>
+</div>
+<button class="w-full btn-primary-tech py-2 rounded font-headline-md text-[20px] flex items-center justify-center gap-2">
+                                2.500
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Pack 3: Convocação -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[2/3] hover:scale-105 transition-transform duration-300 cursor-pointer group border-tier-rare/40">
+<div class="absolute inset-0 bg-gradient-to-t from-tier-rare/10 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-tier-rare/50 transition-colors"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-on-surface text-tier-rare drop-shadow-md">CONVOCAÇÃO</span>
+<span class="material-symbols-outlined text-tier-rare">workspace_premium</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-24 h-32 border-2 border-tier-rare bg-surface-container flex items-center justify-center shadow-[0_0_15px_rgba(10,70,255,0.3)] transform -rotate-3 group-hover:rotate-0 transition-transform relative overflow-hidden">
+<div class="absolute inset-0 bg-tier-rare/10 mix-blend-screen"></div>
+<span class="material-symbols-outlined text-4xl text-tier-rare relative z-10">sports_soccer</span>
+</div>
+<p class="font-label-caps text-label-caps text-center text-tier-rare mt-4 tracking-widest">NÍVEL PROFISSIONAL</p>
+</div>
+<div class="mt-auto z-20 pt-4 border-t border-outline-variant/30 flex flex-col gap-3">
+<div class="flex justify-between font-label-sm text-label-sm text-tier-rare">
+<span>RARO+</span>
+<span>15%</span>
+</div>
+<button class="w-full btn-primary-tech py-2 rounded font-headline-md text-[20px] flex items-center justify-center gap-2">
+                                10.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Pack 4: Craque -->
+<div class="pack-envelope pack-glow-epic rounded-lg flex flex-col p-4 aspect-[2/3] hover:scale-105 transition-transform duration-300 cursor-pointer group border-tier-epic/60">
+<div class="absolute inset-0 bg-gradient-to-t from-tier-epic/20 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-tier-epic/80 transition-colors shadow-[0_0_15px_rgba(147,51,234,0.5)]"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-tier-epic drop-shadow-[0_0_5px_rgba(147,51,234,0.8)]">CRAQUE</span>
+<span class="material-symbols-outlined text-tier-epic" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-24 h-32 border-2 border-tier-epic bg-surface-container flex items-center justify-center shadow-[0_0_20px_rgba(147,51,234,0.5)] transform -rotate-3 group-hover:rotate-0 transition-transform relative overflow-hidden">
+<div class="absolute inset-0 bg-tier-epic/20 mix-blend-screen"></div>
+<span class="material-symbols-outlined text-4xl text-tier-epic relative z-10">electric_bolt</span>
+</div>
+<p class="font-label-caps text-label-caps text-center text-tier-epic mt-4 tracking-widest">THE BEST ON PITCH</p>
+</div>
+<div class="mt-auto z-20 pt-4 border-t border-tier-epic/30 flex flex-col gap-3">
+<div class="flex justify-between font-label-sm text-label-sm text-tier-epic">
+<span>ÉPICO+</span>
+<span>8%</span>
+</div>
+<button class="w-full bg-tier-epic text-white py-2 rounded font-headline-md text-[20px] border-b-2 border-purple-900 active:border-b-0 active:mt-[2px] transition-all flex items-center justify-center gap-2">
+                                40.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Pack 5: Ballon d'Or -->
+<div class="pack-envelope pack-glow-legendary rounded-lg flex flex-col p-4 aspect-[2/3] hover:scale-105 transition-transform duration-300 cursor-pointer group border-tier-legendary/80">
+<div class="absolute inset-0 bg-gradient-to-t from-tier-legendary/30 via-tier-legendary/5 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-tier-legendary shadow-[0_0_20px_rgba(255,216,110,0.8)] transition-colors w-[3px]"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-tier-legendary drop-shadow-[0_0_8px_rgba(255,216,110,1)] uppercase">Ballon d'Or</span>
+<span class="material-symbols-outlined text-tier-legendary" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-28 h-36 border-2 border-tier-legendary bg-surface-container flex items-center justify-center shadow-[0_0_30px_rgba(255,216,110,0.6)] transform -rotate-3 group-hover:rotate-0 transition-transform relative overflow-hidden">
+<div class="absolute inset-0 bg-tier-legendary/30 mix-blend-screen animate-pulse"></div>
+<span class="material-symbols-outlined text-5xl text-tier-legendary relative z-10 drop-shadow-[0_0_10px_rgba(255,216,110,1)]">sports_soccer</span>
+</div>
+<p class="font-label-caps text-label-caps text-center text-tier-legendary mt-4 tracking-widest font-bold">THE DREAM</p>
+</div>
+<div class="mt-auto z-20 pt-4 border-t border-tier-legendary/40 flex flex-col gap-3">
+<div class="flex justify-between font-label-sm text-label-sm text-tier-legendary font-bold">
+<span>LENDÁRIO</span>
+<span>2.5%</span>
+</div>
+<button class="w-full bg-tier-legendary text-on-tertiary-fixed py-2 rounded font-headline-md text-[20px] border-b-2 border-yellow-700 active:border-b-0 active:mt-[2px] transition-all flex items-center justify-center gap-2">
+                                150.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Série Cartola Collection (Special) -->
+<section class="flex flex-col gap-6 mt-8">
+<div class="flex items-center gap-3 border-b border-secondary-container/50 pb-2">
+<span class="material-symbols-outlined text-secondary-container">military_tech</span>
+<h2 class="font-headline-md text-headline-md text-secondary-container uppercase tracking-wider drop-shadow-[0_0_5px_rgba(0,227,253,0.5)]">SÉRIE CARTOLA</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-card-gap">
+<!-- Cartola I -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[3/4] hover:scale-105 transition-transform duration-300 cursor-pointer group border-secondary-container/30">
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-secondary-container/50 transition-colors"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-secondary-container">CARTOLA I</span>
+<span class="material-symbols-outlined text-secondary-container">looks_one</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-full max-w-[120px] aspect-square rounded-full border border-secondary-container/50 flex items-center justify-center bg-surface-container shadow-[0_0_15px_rgba(0,227,253,0.1)]">
+<span class="material-symbols-outlined text-4xl text-secondary-container">business_center</span>
+</div>
+</div>
+<div class="mt-auto z-20 pt-4 flex flex-col gap-3">
+<button class="w-full bg-transparent border border-secondary-container text-secondary-container py-2 rounded font-headline-md text-[20px] hover:bg-secondary-container/10 transition-colors flex items-center justify-center gap-2">
+                                3.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Cartola II -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[3/4] hover:scale-105 transition-transform duration-300 cursor-pointer group border-secondary-container/50">
+<div class="absolute inset-0 bg-gradient-to-t from-secondary-container/5 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-secondary-container/70 transition-colors"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-secondary-container drop-shadow-[0_0_3px_rgba(0,227,253,0.5)]">CARTOLA II</span>
+<span class="material-symbols-outlined text-secondary-container">looks_two</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-full max-w-[120px] aspect-square rounded-full border border-secondary-container flex items-center justify-center bg-surface-container shadow-[0_0_20px_rgba(0,227,253,0.2)]">
+<span class="material-symbols-outlined text-5xl text-secondary-container">business_center</span>
+</div>
+</div>
+<div class="mt-auto z-20 pt-4 flex flex-col gap-3">
+<button class="w-full bg-transparent border border-secondary-container text-secondary-container py-2 rounded font-headline-md text-[20px] hover:bg-secondary-container/20 transition-colors flex items-center justify-center gap-2">
+                                15.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Cartola III -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[3/4] hover:scale-105 transition-transform duration-300 cursor-pointer group border-secondary-container/80 shadow-[0_0_15px_rgba(0,227,253,0.15)]">
+<div class="absolute inset-0 bg-gradient-to-t from-secondary-container/10 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-secondary-container transition-colors shadow-[0_0_10px_rgba(0,227,253,0.5)]"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-secondary-container drop-shadow-[0_0_5px_rgba(0,227,253,0.8)]">CARTOLA III</span>
+<span class="material-symbols-outlined text-secondary-container">looks_3</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-full max-w-[120px] aspect-square rounded-full border-2 border-secondary-container flex items-center justify-center bg-surface-container shadow-[0_0_30px_rgba(0,227,253,0.3)]">
+<span class="material-symbols-outlined text-6xl text-secondary-container drop-shadow-[0_0_5px_rgba(0,227,253,0.5)]">business_center</span>
+</div>
+</div>
+<div class="mt-auto z-20 pt-4 flex flex-col gap-3">
+<button class="w-full bg-secondary-container/20 border border-secondary-container text-secondary-container py-2 rounded font-headline-md text-[20px] hover:bg-secondary-container/40 transition-colors flex items-center justify-center gap-2">
+                                60.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+<!-- Cartola Suprema -->
+<div class="pack-envelope rounded-lg flex flex-col p-4 aspect-[3/4] hover:scale-105 transition-transform duration-300 cursor-pointer group border-secondary-container shadow-[0_0_25px_rgba(0,227,253,0.25)] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-secondary-container/20 via-secondary-container/5 to-transparent"></div>
+<div class="texture-noise rounded-lg"></div>
+<div class="pack-seam group-hover:bg-secondary-container transition-colors shadow-[0_0_15px_rgba(0,227,253,0.8)] w-[3px]"></div>
+<div class="flex justify-between items-start z-20">
+<span class="font-headline-md text-stat-value text-secondary-container drop-shadow-[0_0_8px_rgba(0,227,253,1)]">SUPREMA</span>
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">diamond</span>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center z-20 gap-2">
+<div class="w-full max-w-[120px] aspect-square rounded-full border-2 border-secondary-container flex items-center justify-center bg-surface-container shadow-[0_0_40px_rgba(0,227,253,0.5)] relative">
+<div class="absolute inset-0 bg-secondary-container/20 rounded-full animate-ping opacity-20"></div>
+<span class="material-symbols-outlined text-6xl text-secondary-container drop-shadow-[0_0_8px_rgba(0,227,253,0.8)]">real_estate_agent</span>
+</div>
+</div>
+<div class="mt-auto z-20 pt-4 flex flex-col gap-3">
+<button class="w-full bg-secondary-container text-on-secondary-container py-2 rounded font-headline-md text-[20px] border-b-2 border-cyan-800 active:border-b-0 active:mt-[2px] transition-all flex items-center justify-center gap-2">
+                                180.000
+                                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>
